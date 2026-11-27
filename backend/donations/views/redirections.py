@@ -28,6 +28,42 @@ from .base import BaseVisibleTemplateView
 logger = logging.getLogger(__name__)
 
 
+def format_url_with_description(url: str | None) -> tuple[str, str]:
+    """
+    Returns the formatted URL and a description (host + path).
+
+    Adds an http:// scheme if it's missing.
+    Returns ("", "") if the URL is empty or no host can be determined.
+    """
+    if not url:
+        return "", ""
+
+    try:
+        url_dict = urlparse(url)
+
+        if not url_dict.scheme:
+            url_dict = url_dict._replace(scheme="http")
+
+        # if we don't have a netloc, when parsing the url
+        # urlparse might send it to path
+        # move the host to netloc and the rest to path
+        if not url_dict.netloc and url_dict.path:
+            host, slash, path = url_dict.path.partition("/")
+            url_dict = url_dict._replace(netloc=host, path=f"{slash}{path}")
+
+        # if we have a netloc, then the URL is valid
+        if url_dict.netloc:
+            url = url_dict.geturl()
+            description = f"{url_dict.netloc}{url_dict.path}".rstrip("/")
+            return url, description
+
+    except Exception:
+        logger.exception("Cannot parse the URL")
+
+    # we can't figure out the URL
+    return "", ""
+
+
 class RedirectionSuccessHandler(BaseVisibleTemplateView):
     template_name = "form/success/main.html"
     title = _("Successful redirection")
@@ -55,11 +91,15 @@ class RedirectionSuccessHandler(BaseVisibleTemplateView):
 
         absolute_path = request.build_absolute_uri(reverse("twopercent", kwargs={"cause_slug": cause_slug}))
 
+        ngo_website = format_url_with_description(ngo.website)[0]
+
         context.update(
             {
+                "ngo_name": ngo.name,
                 "absolute_path": absolute_path,
                 "donor": donor,
                 "limit": edition_deadline(),
+                "ngo_website": ngo_website,
             }
         )
 
@@ -119,7 +159,7 @@ class RedirectionHandler(TemplateView):
         is_donation_period_active = not now.date() > edition_deadline()
         donation_status = "open" if is_donation_period_active else "closed"
 
-        ngo_website, ngo_website_description = self._get_cause_website(cause)
+        ngo_website, ngo_website_description = format_url_with_description(ngo.website)
 
         context.update(
             {
@@ -168,44 +208,6 @@ class RedirectionHandler(TemplateView):
 
             if not user.is_staff and cause.ngo != user.ngo:
                 raise Http404("Cause not found")
-
-    def _get_cause_website(self, cause: Cause) -> tuple[str, str]:
-        """
-        Extracts the NGO website from the cause and returns a tuple with the full URL and a description.
-        """
-        ngo_website_description = ""
-        ngo_website = cause.ngo.website if cause.ngo.website else ""
-
-        try:
-            url_dict = urlparse(ngo_website)
-
-            if not url_dict.scheme:
-                url_dict = url_dict._replace(scheme="http")
-
-            # if we have a netloc, then the URL is valid
-            # use the netloc as the website name
-            if url_dict.netloc:
-                ngo_website_description = url_dict.netloc
-                ngo_website = url_dict.geturl()
-
-            # if we don't have the netloc, when parsing the url
-            # urlparse might send it to path
-            # move that to netloc and remove the path
-            elif url_dict.path:
-                url_dict = url_dict._replace(netloc=url_dict.path)
-                ngo_website_description = url_dict.path
-
-                url_dict = url_dict._replace(path="")
-
-                ngo_website = url_dict.geturl()
-            else:
-                # we can't figure out the website
-                pass
-
-        except Exception:
-            logger.exception("Cannot figure out the cause URL")
-
-        return ngo_website, ngo_website_description
 
     def post(self, request, cause_slug):
         post = self.request.POST
