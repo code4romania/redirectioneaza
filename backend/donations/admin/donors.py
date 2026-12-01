@@ -156,6 +156,8 @@ def anonymize_old_donations():
     current_year: int = now.year
 
     two_years_ago_date: date = date(year=current_year - 2, month=12, day=31)
+    remove_personal_data_in_bulk(base_donor_qs.filter(ngo__isnull=True))
+
     remove_personal_data_in_bulk(base_donor_qs.filter(date_created__date__lte=two_years_ago_date))
 
     one_year_ago_date: date = date(year=current_year - 1, month=12, day=31)

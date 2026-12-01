@@ -4531,3 +4531,7 @@ msgstr ""
 #: utils/validators.py:16
 msgid "Subdomain must have between 3 and 100 characters."
 msgstr "Subdomeniul trebuie să aibă între 3 și 100 de caractere."
+
+#: donations/templatetags/redirection_action_menu.py:38
+msgid "Once removed, a form cannot be recovered."
+msgstr "Odată eliminat, un formular nu mai poate fi recuperat."

@@ -26,6 +26,7 @@ from donations.views.ngo_account_filters import (
     get_queryset_filters,
     get_redirections_filters,
 )
+from donations.workers.anonymize_donors import schedule_donor_anonymization
 from editions.calendar import january_first
 from redirectioneaza.common.app_url import build_uri
 from redirectioneaza.common.cache import cache_decorator
@@ -387,6 +388,8 @@ class RedirectionDisableLinkView(BaseVisibleTemplateView):
             html_template="emails/donor/removed-redirection-ngo/main.html",
             context=mail_context,
         )
+
+        schedule_donor_anonymization(donor.pk)
 
         return redirect(reverse("my-organization:redirections"))
 
