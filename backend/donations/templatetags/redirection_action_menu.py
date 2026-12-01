@@ -34,6 +34,8 @@ def _build_disable_button(redirection: dict) -> dict[str, Any]:
         + _("Additionally, the person that filled out the form will be informed via email.")
         + " "
         + _("This action cannot be undone.")
+        + " "
+        + _("Once removed, a form cannot be recovered.")
     )
 
     return {
