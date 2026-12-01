@@ -4531,3 +4531,13 @@ msgstr ""
 #: utils/validators.py:16
 msgid "Subdomain must have between 3 and 100 characters."
 msgstr "Subdomeniul trebuie să aibă între 3 și 100 de caractere."
+
+#: templates/v2/ngo-account/cause/form.html:20
+msgid ""
+"The form is built on the latest 230 form available from ANAF. It may be "
+"changed by the authorities. If it is changed, it will be updated on the "
+"platform right away."
+msgstr ""
+"Formularul este construit pe baza ultimului formular 230 disponibil de la "
+"ANAF. Este posibil ca acesta să fie modificat de autorități. Dacă va fi "
+"modificat, va fi actualizat de îndată și pe platformă."
