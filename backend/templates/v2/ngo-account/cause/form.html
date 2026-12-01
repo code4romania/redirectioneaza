@@ -59,12 +59,12 @@
 
     <div
       class="flex flex-1 flex-col gap-8"
-      x-data="{ x_allow_online_collection: false, x_allow_online_notifications: false }"
+      x-data="{ x_allow_online_collection: '', x_allow_online_notifications: false }"
       x-init="
-        x_allow_online_collection = document.getElementById('allow_online_collection')?.checked ?? false;
+        x_allow_online_collection = document.querySelector('input[name=allow_online_collection]:checked')?.value ?? '';
         x_allow_online_notifications = document.getElementById('allow_online_notifications')?.checked ?? false;
         $watch('x_allow_online_collection', value => {
-          if (!value) {
+          if (value !== 'True') {
             $refs.x_allow_online_notifications.checked = false;
             x_allow_online_notifications = false;
           }
@@ -147,17 +147,20 @@
       {% if ngo_has_tax_account %}
         <fieldset>
           {% if not allow_online_collection_input_title %}
-            {% trans "Allow users to sign the form online" as allow_online_collection_input_title %}
+            {% trans "I accept to receive the forms signed online" as allow_online_collection_input_title %}
           {% endif %}
           {% blocktrans trimmed asvar signing_helptext %}
-            By selecting this option,
-            I confirm that I have ensured that my organization has an SPV account,
+            Choosing "Yes" allows taxpayers to sign the form online.
+            The form signed online can be downloaded directly by the organization
+            in the "Redirections" section of the platform.
+            Otherwise, the taxpayer has to print the form, sign it by hand and send it to the organization.
+            By choosing "Yes", I confirm that I have ensured that my organization has an SPV account,
             necessary for submitting the forms completed with online signature.
           {% endblocktrans %}
-          {% include "components/input/checkbox.html" with input_title=allow_online_collection_input_title input_id="allow_online_collection" input_name="allow_online_collection" x_ref="x_allow_online_collection" x_model="x_allow_online_collection" value=cause.allow_online_collection field=django_form.allow_online_collection help_text=signing_helptext style="isolated" %}
+          {% include "components/input/radio-boolean.html" with input_title=allow_online_collection_input_title input_id="allow_online_collection" input_name="allow_online_collection" x_model="x_allow_online_collection" field=django_form.allow_online_collection help_text=signing_helptext is_required=True style="isolated" %}
         </fieldset>
 
-        <fieldset x-cloak x-show="x_allow_online_collection">
+        <fieldset x-cloak x-show="x_allow_online_collection === 'True'">
 
           {% if not form_notifications_legend_title %}
             {% trans "Form notifications" as form_notifications_legend_title %}

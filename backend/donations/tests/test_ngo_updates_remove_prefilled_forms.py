@@ -122,6 +122,7 @@ class NgoPrefilledFormsUpdate(TestCase):
             "slug": self.cause_1.slug,
             "visibility": self.cause_1.visibility,
             "is_main": self.cause_1.is_main,
+            "allow_online_collection": self.cause_1.allow_online_collection,
             "allow_online_notifications": self.cause_1.allow_online_notifications,
         }
         response = self.client.post(reverse("my-organization:form"), payload)

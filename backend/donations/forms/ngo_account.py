@@ -123,9 +123,23 @@ class CauseForm(forms.ModelForm):
             "date_updated",
         )
 
-    def __init__(self, *args, for_main_cause=False, **kwargs):
+    allow_online_collection = forms.TypedChoiceField(
+        label=_("I accept to receive the forms signed online"),
+        choices=((True, _("Yes")), (False, _("No"))),
+        coerce=lambda value: value == "True",
+        empty_value=False,
+        widget=forms.RadioSelect,
+        required=False,
+    )
+
+    def __init__(self, *args, for_main_cause: bool = False, ngo_has_tax_account: bool = False, **kwargs):
         super().__init__(*args, **kwargs)
-        self.for_main_cause = for_main_cause
+        self.for_main_cause: bool = for_main_cause
+
+        online_collection_field: forms.Field = self.fields["allow_online_collection"]
+        online_collection_field.required = ngo_has_tax_account
+        if not self.instance.pk:
+            self.initial.pop("allow_online_collection", None)
 
     def save(self, commit=True):
         cause = super().save(commit=False)
