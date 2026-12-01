@@ -16,6 +16,15 @@
 
     <div class="flex flex-1 flex-col gap-8">
 
+      {% if show_anaf_form_change_disclaimer %}
+        {% blocktrans trimmed asvar anaf_form_disclaimer_message %}
+          The form is built on the latest 230 form available from ANAF.
+          It may be changed by the authorities.
+          If it is changed, it will be updated on the platform right away.
+        {% endblocktrans %}
+        {% include "components/info-banner.html" with banner_message=anaf_form_disclaimer_message style="warning" %}
+      {% endif %}
+
       {% blocktrans trimmed asvar banner_message %}
         For filling in the form, we will use the following organization data:
       {% endblocktrans %}
