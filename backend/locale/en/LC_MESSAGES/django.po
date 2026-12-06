@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 14:05+0200\n"
+"POT-Creation-Date: 2026-12-01 12:18+0200\n"
 "PO-Revision-Date: 2025-03-27 14:48+0000\n"
 "Last-Translator: Andrei Ioniță <andrei.ionita@commitglobal.org>\n"
 "Language-Team: English <https://translate.commitglobal.org/projects/act4good/"
@@ -1602,7 +1602,7 @@ msgid "You need to first create the form with the organization's details."
 msgstr ""
 
 #: donations/views/ngo_account/causes.py:106
-#: donations/views/redirections.py:230
+#: donations/views/redirections.py:228
 msgid "There are some errors on the redirection form."
 msgstr "There are some errors on the redirection form."
 
@@ -1781,11 +1781,11 @@ msgstr "anonymous"
 msgid "Successful redirection"
 msgstr "Successful redirection"
 
-#: donations/views/redirections.py:304
+#: donations/views/redirections.py:303
 msgid "Un nou formular de redirecționare"
 msgstr "A new redirection form"
 
-#: donations/views/redirections.py:311 donations/views/redirections.py:331
+#: donations/views/redirections.py:310 donations/views/redirections.py:330
 msgid "Formularul tău de redirecționare"
 msgstr "Your redirection form"
 
@@ -2770,6 +2770,38 @@ msgstr "Upload an image"
 msgid "Clear search"
 msgstr ""
 
+#: templates/v2/components/ngo-contact-notice.html:7
+#: templates/v2/components/ngo-contact-notice.html:12
+#: templates/v2/emails/components/ngo-contact-notice.txt:3
+msgid "Do you need changes or clarifications regarding the redirection form?"
+msgstr "Do you need changes or clarifications regarding the redirection form?"
+
+#: templates/v2/components/ngo-contact-notice.html:14
+#: templates/v2/emails/components/ngo-contact-notice.txt:5
+#, python-format
+msgid "Contact the organization %(ngo_link)s directly if:"
+msgstr "Contact the organization %(ngo_link)s directly if:"
+
+#: templates/v2/components/ngo-contact-notice.html:22
+#: templates/v2/emails/components/ngo-contact-notice.txt:9
+msgid "You want to check whether the organization received the form."
+msgstr "You want to check whether the organization received the form."
+
+#: templates/v2/components/ngo-contact-notice.html:23
+#: templates/v2/emails/components/ngo-contact-notice.txt:10
+msgid "You found an error in the completed form."
+msgstr "You found an error in the completed form."
+
+#: templates/v2/components/ngo-contact-notice.html:24
+#: templates/v2/emails/components/ngo-contact-notice.txt:11
+msgid "You filled out the form twice."
+msgstr "You filled out the form twice."
+
+#: templates/v2/components/ngo-contact-notice.html:25
+#: templates/v2/emails/components/ngo-contact-notice.txt:12
+msgid "You want to withdraw the form."
+msgstr "You want to withdraw the form."
+
 #: templates/v2/components/notifications/message.html:31
 msgid "Close"
 msgstr "Close"
@@ -3082,8 +3114,8 @@ msgstr ""
 
 #: templates/v2/emails/donor/redirection-sans-signature/main.html:67
 #: templates/v2/emails/donor/redirection-sans-signature/main.txt:32
-#: templates/v2/emails/donor/redirection-with-signature/main.html:47
-#: templates/v2/emails/donor/redirection-with-signature/main.txt:31
+#: templates/v2/emails/donor/redirection-with-signature/main.html:49
+#: templates/v2/emails/donor/redirection-with-signature/main.txt:33
 #: templates/v2/emails/donor/removed-redirection-admin/main.html:24
 #: templates/v2/emails/donor/removed-redirection-admin/main.txt:16
 #: templates/v2/emails/donor/removed-redirection-ngo/main.html:43
@@ -3462,30 +3494,7 @@ msgstr ""
 "submitting it to the tax office. You will receive a copy of it by email "
 "shortly."
 
-#: templates/v2/form/success/signed.html:26
-#, python-format
-msgid ""
-"Do you need changes or clarifications regarding the redirection form? "
-"Contact the organization %(ngo_link)s directly if:"
-msgstr ""
-
-#: templates/v2/form/success/signed.html:33
-msgid "You want to check whether the organization received the form."
-msgstr ""
-
-#: templates/v2/form/success/signed.html:34
-msgid "You found an error in the completed form."
-msgstr ""
-
-#: templates/v2/form/success/signed.html:35
-msgid "You filled out the form twice."
-msgstr ""
-
-#: templates/v2/form/success/signed.html:36
-msgid "You want to withdraw the form."
-msgstr ""
-
-#: templates/v2/form/success/signed.html:40
+#: templates/v2/form/success/signed.html:27
 #: templates/v2/form/success/unsigned.html:96
 msgid ""
 "Together we can make a positive change in society, that's why we need as "

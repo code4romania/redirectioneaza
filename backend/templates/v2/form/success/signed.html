@@ -1,4 +1,4 @@
-{% load i18n ngo_helpers %}
+{% load i18n %}
 
 <h1 class="block mt-1 text-3xl font-extrabold tracking-tight">
   {% blocktranslate trimmed %}
@@ -21,20 +21,7 @@
   {% trans "Download the form" %}
 </a>
 
-<p class="mt-12 text-base text-gray-900">
-  {% ngo_link ngo_name ngo_website as ngo_link %}
-  {% blocktranslate trimmed %}
-      Do you need changes or clarifications regarding the redirection form?
-      Contact the organization {{ ngo_link }} directly if:
-  {% endblocktranslate %}
-</p>
-
-<ul class="mt-2 text-base text-gray-900 list-disc list-outside ps-10 space-y-2">
-  <li>{% trans "You want to check whether the organization received the form." %}</li>
-  <li>{% trans "You found an error in the completed form." %}</li>
-  <li>{% trans "You filled out the form twice." %}</li>
-  <li>{% trans "You want to withdraw the form." %}</li>
-</ul>
+{% include "components/ngo-contact-notice.html" with is_email=False %}
 
 <p class="my-12 text-base text-gray-900">
   {% blocktranslate trimmed %}

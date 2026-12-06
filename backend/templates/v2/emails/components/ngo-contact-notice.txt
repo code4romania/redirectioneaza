@@ -1,0 +1,15 @@
+{% load i18n %}
+
+{% trans "Do you need changes or clarifications regarding the redirection form?" %}
+
+{% blocktranslate trimmed with ngo_link=ngo_name %}
+  Contact the organization {{ ngo_link }} directly if:
+{% endblocktranslate %}
+
+- {% trans "You want to check whether the organization received the form." %}
+- {% trans "You found an error in the completed form." %}
+- {% trans "You filled out the form twice." %}
+- {% trans "You want to withdraw the form." %}
+{% if ngo_website %}
+{{ ngo_website }}
+{% endif %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 14:05+0200\n"
+"POT-Creation-Date: 2026-12-01 12:18+0200\n"
 "PO-Revision-Date: 2025-03-27 14:49+0000\n"
 "Last-Translator: Tudor Amariei <tudor.amariei@commitglobal.org>\n"
 "Language-Team: Romanian <https://translate.commitglobal.org/projects/"
@@ -1512,7 +1512,7 @@ msgid "You need to first create the form with the organization's details."
 msgstr "Întâi trebuie să creezi formularul cu detaliile organizației."
 
 #: donations/views/ngo_account/causes.py:106
-#: donations/views/redirections.py:230
+#: donations/views/redirections.py:228
 msgid "There are some errors on the redirection form."
 msgstr "Există erori în formularul de redirecționare."
 
@@ -1657,11 +1657,11 @@ msgstr "Nu e anonim"
 msgid "Successful redirection"
 msgstr "Redirecționare reușită"
 
-#: donations/views/redirections.py:304
+#: donations/views/redirections.py:303
 msgid "Un nou formular de redirecționare"
 msgstr "Un nou formular de redirecționare"
 
-#: donations/views/redirections.py:311 donations/views/redirections.py:331
+#: donations/views/redirections.py:310 donations/views/redirections.py:330
 msgid "Formularul tău de redirecționare"
 msgstr "Formularul tău de redirecționare"
 
@@ -2594,6 +2594,40 @@ msgstr "Încarcă o imagine"
 msgid "Clear search"
 msgstr "Șterge căutarea"
 
+#: templates/v2/components/ngo-contact-notice.html:7
+#: templates/v2/components/ngo-contact-notice.html:12
+#: templates/v2/emails/components/ngo-contact-notice.txt:3
+msgid "Do you need changes or clarifications regarding the redirection form?"
+msgstr ""
+"Ai nevoie de modificări sau clarificări cu privire la formularul de "
+"redirecționare?"
+
+#: templates/v2/components/ngo-contact-notice.html:14
+#: templates/v2/emails/components/ngo-contact-notice.txt:5
+#, python-format
+msgid "Contact the organization %(ngo_link)s directly if:"
+msgstr "Contactează direct organizația %(ngo_link)s, dacă:"
+
+#: templates/v2/components/ngo-contact-notice.html:22
+#: templates/v2/emails/components/ngo-contact-notice.txt:9
+msgid "You want to check whether the organization received the form."
+msgstr "Vrei să verifici dacă formularul a fost primit de organizație."
+
+#: templates/v2/components/ngo-contact-notice.html:23
+#: templates/v2/emails/components/ngo-contact-notice.txt:10
+msgid "You found an error in the completed form."
+msgstr "Ai descoperit o greșeală în formularul completat."
+
+#: templates/v2/components/ngo-contact-notice.html:24
+#: templates/v2/emails/components/ngo-contact-notice.txt:11
+msgid "You filled out the form twice."
+msgstr "Ai completat formularul de două ori."
+
+#: templates/v2/components/ngo-contact-notice.html:25
+#: templates/v2/emails/components/ngo-contact-notice.txt:12
+msgid "You want to withdraw the form."
+msgstr "Dorești să retragi formularul."
+
 #: templates/v2/components/notifications/message.html:31
 msgid "Close"
 msgstr "Închide"
@@ -2884,8 +2918,8 @@ msgstr ""
 
 #: templates/v2/emails/donor/redirection-sans-signature/main.html:67
 #: templates/v2/emails/donor/redirection-sans-signature/main.txt:32
-#: templates/v2/emails/donor/redirection-with-signature/main.html:47
-#: templates/v2/emails/donor/redirection-with-signature/main.txt:31
+#: templates/v2/emails/donor/redirection-with-signature/main.html:49
+#: templates/v2/emails/donor/redirection-with-signature/main.txt:33
 #: templates/v2/emails/donor/removed-redirection-admin/main.html:24
 #: templates/v2/emails/donor/removed-redirection-admin/main.txt:16
 #: templates/v2/emails/donor/removed-redirection-ngo/main.html:43
@@ -3257,32 +3291,7 @@ msgstr ""
 "Formularul tău a fost trimis către organizație, iar aceștia se vor ocupa de "
 "depunerea lui la ANAF. Vei primi în scurt timp o copie a acestuia pe email."
 
-#: templates/v2/form/success/signed.html:26
-#, python-format
-msgid ""
-"Do you need changes or clarifications regarding the redirection form? "
-"Contact the organization %(ngo_link)s directly if:"
-msgstr ""
-"Ai nevoie de modificări sau clarificări cu privire la formularul de "
-"redirecționare? Contactează direct organizația %(ngo_link)s, dacă:"
-
-#: templates/v2/form/success/signed.html:33
-msgid "You want to check whether the organization received the form."
-msgstr "Vrei să verifici dacă formularul a fost primit de organizație."
-
-#: templates/v2/form/success/signed.html:34
-msgid "You found an error in the completed form."
-msgstr "Ai descoperit o greșeală în formularul completat."
-
-#: templates/v2/form/success/signed.html:35
-msgid "You filled out the form twice."
-msgstr "Ai completat formularul de două ori."
-
-#: templates/v2/form/success/signed.html:36
-msgid "You want to withdraw the form."
-msgstr "Dorești să retragi formularul."
-
-#: templates/v2/form/success/signed.html:40
+#: templates/v2/form/success/signed.html:27
 #: templates/v2/form/success/unsigned.html:96
 msgid ""
 "Together we can make a positive change in society, that's why we need as "

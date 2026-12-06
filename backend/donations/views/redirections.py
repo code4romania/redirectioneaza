@@ -91,15 +91,13 @@ class RedirectionSuccessHandler(BaseVisibleTemplateView):
 
         absolute_path = request.build_absolute_uri(reverse("twopercent", kwargs={"cause_slug": cause_slug}))
 
-        ngo_website = format_url_with_description(ngo.website)[0]
-
         context.update(
             {
                 "ngo_name": ngo.name,
                 "absolute_path": absolute_path,
                 "donor": donor,
                 "limit": edition_deadline(),
-                "ngo_website": ngo_website,
+                "ngo_website": format_url_with_description(ngo.website)[0],
             }
         )
 
@@ -294,6 +292,7 @@ class RedirectionHandler(TemplateView):
                 "cause_url": request.build_absolute_uri(reverse("twopercent", kwargs={"cause_slug": cause_slug})),
                 "ngo_name": ngo.name,
                 "donation_is_two_years": new_donor.two_years,
+                "ngo_website": format_url_with_description(ngo.website)[0],
             }
         )
 
