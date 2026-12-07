@@ -1,7 +1,7 @@
 from typing import Any
 
 from django.conf import settings
-from django.db.models import Case, IntegerField, Q, QuerySet, Value, When
+from django.db.models import Case, IntegerField, Q, QuerySet, When
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import ListView
 from rapidfuzz import fuzz, process, utils
@@ -58,73 +58,47 @@ class CauseSearchMixin(CommonSearchMixin):
     def get_search_results(cls, queryset: QuerySet, query: str, language_code: str) -> QuerySet[Cause]:
         query_filter = Q(name__icontains=query)
 
-        # If the query looks like a registration number then also try to find the main causes owned by
-        # organisations which have that registration number
+        # If the query looks like a registration number try to find all causes owned by the organisation
+        # which has that registration number
         registration_number = probable_registration_number(query)
         if registration_number:
-            query_filter = query_filter | (Q(ngo__registration_number=registration_number) & Q(is_main=True))
+            query_filter = query_filter | Q(ngo__registration_number=registration_number)
 
-        exact_causes: QuerySet[Cause] = queryset.filter(query_filter).annotate(
-            source_rank=Value(0, output_field=IntegerField()),
-            fuzzy_rank=Value(0, output_field=IntegerField()),
-        )
+        # Don't continue with fuzzy search if it's disabled or if the user searches for a specific registration number
+        if registration_number or not settings.ENABLE_FUZZY_SEARCH:
+            return queryset.filter(query_filter).order_by("id")
 
-        if not settings.ENABLE_FUZZY_SEARCH:
-            return exact_causes
+        exact_causes_ids = set(queryset.filter(query_filter).values_list("id", flat=True))
 
-        cause_names = dict(queryset.values_list("id", "name"))
+        all_public_cause_names = dict(queryset.values_list("id", "name"))
 
         fuzzy_names = process.extract(
-            query, cause_names, scorer=fuzz.partial_ratio, score_cutoff=50, limit=10, processor=utils.default_process
+            query,
+            all_public_cause_names,
+            scorer=fuzz.partial_ratio,
+            score_cutoff=66,
+            limit=8,
+            processor=utils.default_process,
         )
-        print(fuzzy_names)
 
-        matched_ids = [fuzzy_name[2] for fuzzy_name in fuzzy_names]
+        fuzzy_ids = [fuzzy_name[2] for fuzzy_name in fuzzy_names if fuzzy_name[2] not in exact_causes_ids]
 
-        # We must preserve the order so that the best fuzzy match comes first
+        # Combine the exact and fuzzy results
+        all_ids = exact_causes_ids | set(fuzzy_ids)
+        if not all_ids:
+            return queryset.none()
+
+        # Build ranking: 0 for exact matches, 1..N for fuzzy matches
+        ordering_cases = [When(id__in=exact_causes_ids, then=0)] + [
+            When(id=pk, then=pos) for pos, pk in enumerate(fuzzy_ids, start=1)
+        ]
+
         preserved_order = Case(
-            *[When(id=pk, then=pos) for pos, pk in enumerate(matched_ids)],
-            default=len(matched_ids),
+            *ordering_cases,
             output_field=IntegerField(),
         )
 
-        fuzzy_causes = (queryset.filter(id__in=matched_ids)).annotate(
-            source_rank=Value(1, output_field=IntegerField()),
-            fuzzy_rank=preserved_order,
-        )
-
-        # Fuzzy matches are added after the exact matches
-        return exact_causes.union(fuzzy_causes).order_by("source_rank", "fuzzy_rank")
-
-        # # 1. Exact match IDs
-        # exact_ids = set(exact_qs.values_list("id", flat=True))
-
-        # # 2. Deduplicated fuzzy match IDs in RapidFuzz order
-        # fuzzy_ids = [
-        #     fuzzy_name[2]
-        #     for fuzzy_name in fuzzy_names
-        #     if fuzzy_name[2] not in exact_ids
-        # ]
-
-        # all_ids = exact_ids | set(fuzzy_ids)
-        # if not all_ids:
-        #     return queryset.none()
-
-        # # 3. Build ranking: 0 for exact matches, 1..N for fuzzy matches
-        # ordering_cases = [When(id__in=exact_ids, then=0)] + [
-        #     When(id=pk, then=pos) for pos, pk in enumerate(fuzzy_ids, start=1)
-        # ]
-
-        # preserved_order = Case(
-        #     *ordering_cases,
-        #     output_field=IntegerField(),
-        # )
-
-        # # 4. Add deterministic tie-breakers ("name", "id") so pagination is 100% stable
-        # combined_qs = (
-        #     queryset.filter(id__in=all_ids)
-        #     .order_by(preserved_order, "name", "id")
-        # )        
+        return queryset.filter(id__in=all_ids).order_by(preserved_order, "name", "id")
 
 
 class DonorSearchMixin(CommonSearchMixin):
