@@ -15,7 +15,7 @@ PUBLIC_CAUSE_NAMES_CACHE_KEY = "public_cause_names"
 
 
 class CommonSearchMixin(ListView):
-    def get_search_results(self, queryset: QuerySet, query: str, language_code: str) -> QuerySet:
+    def get_search_results(self, queryset: QuerySet, search_query: str) -> QuerySet:
         raise NotImplementedError("You must add your own logic for searching")
 
     def _search_query(self) -> str:
@@ -35,35 +35,30 @@ class CommonSearchMixin(ListView):
         return ""
 
     def search(self, queryset: QuerySet[Any] | None = None) -> QuerySet:
-        query = self._search_query()
+        search_query = self._search_query()
 
         if not queryset:
             if not self.queryset:
-                return queryset.none()  # TODO: this looks weird
+                return queryset.none()
             queryset = self.queryset
 
-        if not query or len(query) < settings.SEARCH_QUERY_MIN_LENGTH:
+        if not search_query or len(search_query) < settings.SEARCH_QUERY_MIN_LENGTH:
             return queryset.all()
 
-        language_code: str = settings.LANGUAGE_CODE
-        if hasattr(self.request, "LANGUAGE_CODE") and self.request.LANGUAGE_CODE:
-            language_code = self.request.LANGUAGE_CODE
-        language_code = language_code.lower()
-
         try:
-            return self.get_search_results(queryset, query, language_code)
+            return self.get_search_results(queryset, search_query)
         except ValueError:
             return queryset.none()
 
 
 class CauseSearchMixin(CommonSearchMixin):
     @classmethod
-    def get_search_results(cls, queryset: QuerySet, query: str, language_code: str) -> QuerySet[Cause]:
-        query_filter = Q(name__icontains=query)
+    def get_search_results(cls, queryset: QuerySet, search_query: str) -> QuerySet[Cause]:
+        query_filter = Q(name__icontains=search_query)
 
         # If the query looks like a registration number try to find all causes owned by the organisation
         # which has that registration number
-        registration_number = probable_registration_number(query)
+        registration_number = probable_registration_number(search_query)
         if registration_number:
             query_filter = query_filter | Q(ngo__registration_number=registration_number)
 
@@ -85,7 +80,7 @@ class CauseSearchMixin(CommonSearchMixin):
             )
 
         fuzzy_names = process.extract(
-            query,
+            search_query,
             all_public_cause_names,
             scorer=fuzz.partial_ratio,
             score_cutoff=66,
@@ -115,10 +110,10 @@ class CauseSearchMixin(CommonSearchMixin):
 
 class DonorSearchMixin(CommonSearchMixin):
     @classmethod
-    def get_search_results(cls, queryset: QuerySet[Donor], query: str, language_code: str) -> QuerySet:
+    def get_search_results(cls, queryset: QuerySet[Donor], search_query: str) -> QuerySet:
         # Split the input search query into a maximum of 3 words of at least 3 letters each, so that we can search
         # for first name, last name and contact information separately, without requiring fuzzy search
-        query_items = [item for item in query.strip().split() if len(item) >= 3][:3] if query else []
+        query_items = [item for item in search_query.strip().split() if len(item) >= 3][:3] if search_query else []
 
         query_name_filter = Q()
         for item in query_items:
