@@ -116,9 +116,9 @@ class CauseSearchMixin(CommonSearchMixin):
 class DonorSearchMixin(CommonSearchMixin):
     @classmethod
     def get_search_results(cls, queryset: QuerySet[Donor], query: str, language_code: str) -> QuerySet:
-        # Split the input query items into a maximum of 3 words, so that we can search for first name, last name
-        # and contact information separately without requiring fuzzy search
-        query_items = query.strip().split(maxsplit=3) if query else []
+        # Split the input search query into a maximum of 3 words of at least 3 letters each, so that we can search
+        # for first name, last name and contact information separately, without requiring fuzzy search
+        query_items = [item for item in query.strip().split() if len(item) >= 3][:3] if query else []
 
         query_name_filter = Q()
         for item in query_items:
