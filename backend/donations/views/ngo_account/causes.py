@@ -1,6 +1,7 @@
 import logging
 from typing import Any
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
@@ -8,6 +9,7 @@ from django.forms import BaseForm
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
@@ -18,6 +20,10 @@ from redirectioneaza.common.async_wrapper import async_wrapper
 from users.models import User
 
 logger = logging.getLogger(__name__)
+
+
+def is_anaf_form_outdated() -> bool:
+    return timezone.now().year > settings.ANAF_FORM_YEAR
 
 
 class NgoCauseCommonView(NgoBaseTemplateView):
@@ -38,6 +44,7 @@ class NgoCauseCommonView(NgoBaseTemplateView):
         context["info_banner_items"] = self.get_ngo_cause_banner_list_items(ngo)
         context["visibility_choices"] = CauseVisibilityChoices.as_str_pretty()
         context["ngo_has_tax_account"] = ngo.has_online_tax_account
+        context["show_anaf_form_change_disclaimer"] = is_anaf_form_outdated()
 
         return context
 
