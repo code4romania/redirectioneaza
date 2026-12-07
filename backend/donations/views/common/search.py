@@ -1,6 +1,7 @@
 from typing import Any
 
 from django.conf import settings
+from django.core.cache import cache
 from django.db.models import Case, IntegerField, Q, QuerySet, When
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import ListView
@@ -9,6 +10,8 @@ from rapidfuzz import fuzz, process, utils
 from donations.models.donors import Donor
 from donations.models.ngos import Cause
 from utils.text.registration_number import probable_registration_number
+
+PUBLIC_CAUSE_NAMES_CACHE_KEY = "public_cause_names"
 
 
 class CommonSearchMixin(ListView):
@@ -70,7 +73,16 @@ class CauseSearchMixin(CommonSearchMixin):
 
         exact_causes_ids = set(queryset.filter(query_filter).values_list("id", flat=True))
 
-        all_public_cause_names = dict(queryset.values_list("id", "name"))
+        # Cache all the public cause names and their IDs
+        sentinel = object()
+        all_public_cause_names = cache.get(PUBLIC_CAUSE_NAMES_CACHE_KEY, sentinel)
+        if all_public_cause_names is sentinel:
+            all_public_cause_names = dict(queryset.values_list("id", "name"))
+            cache.set(
+                PUBLIC_CAUSE_NAMES_CACHE_KEY,
+                all_public_cause_names,
+                timeout=settings.TIMEOUT_CACHE_NORMAL,
+            )
 
         fuzzy_names = process.extract(
             query,
