@@ -1,37 +1,14 @@
 from typing import Any
 
 from django.conf import settings
-from django.contrib.postgres.search import (
-    SearchQuery,
-    SearchRank,
-    SearchVector,
-    TrigramSimilarity,
-    TrigramWordSimilarity,
-)
-from django.db.models import Q, QuerySet
-from django.db.models.functions import Greatest
+from django.db.models import Case, IntegerField, Q, QuerySet, Value, When
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import ListView
+from rapidfuzz import fuzz, process, utils
 
 from donations.models.donors import Donor
-from donations.models.ngos import Cause, Ngo
+from donations.models.ngos import Cause
 from utils.text.registration_number import probable_registration_number
-
-
-class ConfigureSearch:
-    @staticmethod
-    def query(query: str, language_code: str) -> SearchQuery:
-        if language_code == "ro":
-            return SearchQuery(query, config="romanian_unaccent")
-
-        return SearchQuery(query)
-
-    @staticmethod
-    def vector(search_fields: list[str], language_code: str) -> SearchVector:
-        if language_code == "ro":
-            return SearchVector(*search_fields, weight="A", config="romanian_unaccent")
-
-        return SearchVector(*search_fields, weight="A")
 
 
 class CommonSearchMixin(ListView):
@@ -76,132 +53,95 @@ class CommonSearchMixin(ListView):
             return queryset.none()
 
 
-class NgoSearchMixin(CommonSearchMixin):
-    @classmethod
-    def get_search_results(cls, queryset: QuerySet, query: str, language_code: str) -> QuerySet:
-        search_fields = ("name", "registration_number")
-        search_vector: SearchVector = ConfigureSearch.vector(search_fields, language_code)
-        search_query: SearchQuery = ConfigureSearch.query(query, language_code)
-
-        if settings.ENABLE_NGO_SEARCH_WORD_SIMILARITY:
-            trigram_similarity = TrigramWordSimilarity(query, "name")
-            similarity_threshold = 0.4
-        else:
-            trigram_similarity = TrigramSimilarity("name", query)
-            similarity_threshold = 0.3
-
-        ngos: QuerySet[Ngo] = (
-            queryset.annotate(
-                rank=SearchRank(search_vector, search_query),
-                similarity=trigram_similarity,
-            )
-            .filter(Q(rank__gte=0.3) | Q(similarity__gt=similarity_threshold))
-            .order_by("name")
-            .distinct("name")
-        )
-
-        return ngos
-
-
-class DeprecatedCauseSearchMixin(CommonSearchMixin):
-    @classmethod
-    def get_search_results(cls, queryset: QuerySet, query: str, language_code: str) -> QuerySet[Cause]:
-        search_fields = ("name",)
-        search_vector: SearchVector = ConfigureSearch.vector(search_fields, language_code)
-        search_query: SearchQuery = ConfigureSearch.query(query, language_code)
-
-        if settings.ENABLE_CAUSE_SEARCH_WORD_SIMILARITY:
-            trigram_similarity = TrigramWordSimilarity(query, "name")
-            similarity_threshold = 0.4
-        else:
-            trigram_similarity = TrigramSimilarity("name", query)
-            similarity_threshold = 0.3
-
-        causes: QuerySet[Cause] = (
-            queryset.annotate(
-                rank=SearchRank(search_vector, search_query),
-                similarity=trigram_similarity,
-            )
-            .filter(Q(rank__gte=0.3) | Q(similarity__gt=similarity_threshold))
-            .order_by("name")
-            .distinct("name")
-        )
-
-        return causes
-
-
 class CauseSearchMixin(CommonSearchMixin):
     @classmethod
     def get_search_results(cls, queryset: QuerySet, query: str, language_code: str) -> QuerySet[Cause]:
-        if settings.ENABLE_CAUSE_SEARCH_EXACT_MATCH:
-            query_filter = Q(name__icontains=query)
-            # If the query looks like a registration number then also try to find the main causes owned by
-            # organisations which have that registration number
-            registration_number = probable_registration_number(query)
-            if registration_number:
-                query_filter = query_filter | (Q(ngo__registration_number=registration_number) & Q(is_main=True))
+        query_filter = Q(name__icontains=query)
 
-            exact_causes: QuerySet[Cause] = queryset.filter(query_filter).order_by("id").distinct("id")
-            if exact_causes.count():
-                return exact_causes
+        # If the query looks like a registration number then also try to find the main causes owned by
+        # organisations which have that registration number
+        registration_number = probable_registration_number(query)
+        if registration_number:
+            query_filter = query_filter | (Q(ngo__registration_number=registration_number) & Q(is_main=True))
 
-        search_vector: SearchVector = ConfigureSearch.vector(("name",), language_code)
-        search_query: SearchQuery = ConfigureSearch.query(query, language_code)
-
-        if settings.ENABLE_CAUSE_SEARCH_WORD_SIMILARITY:
-            trigram_similarity = TrigramWordSimilarity(query, "name")
-            similarity_threshold = 0.4
-        else:
-            trigram_similarity = TrigramSimilarity("name", query)
-            similarity_threshold = 0.3
-
-        fuzzy_causes: QuerySet[Cause] = (
-            queryset.annotate(
-                rank=SearchRank(search_vector, search_query),
-                similarity=trigram_similarity,
-            )
-            .filter(Q(rank__gte=0.3) | Q(similarity__gt=similarity_threshold))
-            .order_by("id")
-            .distinct("id")
+        exact_causes: QuerySet[Cause] = queryset.filter(query_filter).annotate(
+            source_rank=Value(0, output_field=IntegerField()),
+            fuzzy_rank=Value(0, output_field=IntegerField()),
         )
 
-        return fuzzy_causes
+        if not settings.ENABLE_FUZZY_SEARCH:
+            return exact_causes
 
+        cause_names = dict(queryset.values_list("id", "name"))
 
-class NgoCauseMixedSearchMixin(CommonSearchMixin):
-    @classmethod
-    def get_search_results(cls, queryset: QuerySet, query: str, language_code: str) -> QuerySet[Cause]:
-        ngos = NgoSearchMixin.get_search_results(Ngo.active, query, language_code)
-        ngos_causes = Cause.public_active.filter(ngo__in=ngos).distinct("name")
+        fuzzy_names = process.extract(
+            query, cause_names, scorer=fuzz.partial_ratio, score_cutoff=50, limit=10, processor=utils.default_process
+        )
+        print(fuzzy_names)
 
-        searched_causes = CauseSearchMixin.get_search_results(queryset, query, language_code)
+        matched_ids = [fuzzy_name[2] for fuzzy_name in fuzzy_names]
 
-        return searched_causes | ngos_causes
+        # We must preserve the order so that the best fuzzy match comes first
+        preserved_order = Case(
+            *[When(id=pk, then=pos) for pos, pk in enumerate(matched_ids)],
+            default=len(matched_ids),
+            output_field=IntegerField(),
+        )
+
+        fuzzy_causes = (queryset.filter(id__in=matched_ids)).annotate(
+            source_rank=Value(1, output_field=IntegerField()),
+            fuzzy_rank=preserved_order,
+        )
+
+        # Fuzzy matches are added after the exact matches
+        return exact_causes.union(fuzzy_causes).order_by("source_rank", "fuzzy_rank")
+
+        # # 1. Exact match IDs
+        # exact_ids = set(exact_qs.values_list("id", flat=True))
+
+        # # 2. Deduplicated fuzzy match IDs in RapidFuzz order
+        # fuzzy_ids = [
+        #     fuzzy_name[2]
+        #     for fuzzy_name in fuzzy_names
+        #     if fuzzy_name[2] not in exact_ids
+        # ]
+
+        # all_ids = exact_ids | set(fuzzy_ids)
+        # if not all_ids:
+        #     return queryset.none()
+
+        # # 3. Build ranking: 0 for exact matches, 1..N for fuzzy matches
+        # ordering_cases = [When(id__in=exact_ids, then=0)] + [
+        #     When(id=pk, then=pos) for pos, pk in enumerate(fuzzy_ids, start=1)
+        # ]
+
+        # preserved_order = Case(
+        #     *ordering_cases,
+        #     output_field=IntegerField(),
+        # )
+
+        # # 4. Add deterministic tie-breakers ("name", "id") so pagination is 100% stable
+        # combined_qs = (
+        #     queryset.filter(id__in=all_ids)
+        #     .order_by(preserved_order, "name", "id")
+        # )        
 
 
 class DonorSearchMixin(CommonSearchMixin):
     @classmethod
     def get_search_results(cls, queryset: QuerySet[Donor], query: str, language_code: str) -> QuerySet:
-        search_fields = ("f_name", "l_name")
-        name_search_vector: SearchVector = ConfigureSearch.vector(search_fields, language_code)
-        name_search_query: SearchQuery = ConfigureSearch.query(query, language_code)
+        # Split the input query items into a maximum of 3 words, so that we can search for first name, last name
+        # and contact information separately without requiring fuzzy search
+        query_items = query.strip().split(maxsplit=3) if query else []
 
-        contact_search_fields = ("email", "phone")
-        contact_search_vector: SearchVector = ConfigureSearch.vector(contact_search_fields, language_code)
-        contact_search_query: SearchQuery = ConfigureSearch.query(query, language_code)
+        query_name_filter = Q()
+        for item in query_items:
+            query_name_filter &= Q(f_name__icontains=item) | Q(l_name__icontains=item)
+        donors = queryset.filter(query_name_filter).all()
 
-        donors: QuerySet = queryset.annotate(
-            rank=SearchRank(name_search_vector, name_search_query),
-            similarity=Greatest(TrigramSimilarity("f_name", query), TrigramSimilarity("l_name", query)),
-        ).filter(Q(rank__gte=0.3) | Q(similarity__gt=0.3))
-
-        contact_donors = (
-            queryset.annotate(
-                rank=SearchRank(contact_search_vector, contact_search_query),
-                similarity=Greatest(TrigramSimilarity("email", query), TrigramSimilarity("phone", query)),
-            )
-            .exclude(is_anonymous=True)
-            .filter(Q(rank__gte=0.3) | Q(similarity__gt=0.3))
-        )
+        query_contact_filter = Q()
+        for item in query_items:
+            query_contact_filter &= Q(email__icontains=item) | Q(phone__icontains=item)
+        contact_donors = queryset.exclude(is_anonymous=True).filter(query_contact_filter).all()
 
         return donors | contact_donors
