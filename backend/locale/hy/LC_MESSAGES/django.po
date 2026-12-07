@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-02 17:09+0300\n"
+"POT-Creation-Date: 2026-12-01 12:18+0200\n"
 "PO-Revision-Date: 2025-02-12 12:44+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Armenian <https://translate.commitglobal.org/projects/"
@@ -35,9 +35,9 @@ msgstr ""
 #: donations/admin/donors.py:251 donations/admin/download_jobs.py:22
 #: donations/admin/download_jobs.py:50 donations/admin/jobs.py:22
 #: donations/admin/jobs.py:55 donations/admin/ngos.py:226
-#: donations/admin/ngos.py:387 donations/models/donors.py:71
+#: donations/admin/ngos.py:387 donations/models/donors.py:73
 #: donations/models/downloads.py:10 donations/models/jobs.py:13
-#: donations/models/ngos.py:289 partners/models.py:148 users/models.py:73
+#: donations/models/ngos.py:302 partners/models.py:146 users/models.py:74
 msgid "NGO"
 msgstr "ՀԿ"
 
@@ -110,7 +110,7 @@ msgstr[1] ""
 
 #: donations/admin/donors.py:111
 #: donations/tests/test_redirection_disable_link_view.py:170
-#: donations/views/ngo_account/redirections.py:375
+#: donations/views/ngo_account/redirections.py:377
 msgid "<Cause no longer available>"
 msgstr ""
 
@@ -240,7 +240,7 @@ msgid "Anonymize old donations"
 msgstr "Նվիրատվությունների քանակը"
 
 #: donations/admin/download_jobs.py:26 donations/admin/jobs.py:32
-#: donations/views/ngo_account_filters.py:114
+#: donations/views/ngo_account_filters.py:115
 #: templates/v2/ngo-account/archives/list-header.html:10
 #: templates/v2/ngo-account/byof/list-header.html:13
 #: templates/v2/ngo-account/redirections-downloads/list-header.html:10
@@ -344,28 +344,28 @@ msgstr "ազգանուն"
 msgid "User email"
 msgstr "Օգտատիրոջ տվյալներ"
 
-#: donations/admin/ngos.py:326 donations/models/ngos.py:179
+#: donations/admin/ngos.py:326 donations/models/ngos.py:184
 #, fuzzy
 #| msgid "last name"
 msgid "Legal name"
 msgstr "ազգանուն"
 
 #: donations/admin/ngos.py:327 donations/models/byof.py:84
-#: donations/models/common.py:31 donations/models/donors.py:160
-#: donations/models/ngos.py:280 donations/models/ngos.py:571
-#: partners/models.py:82 users/models.py:97
+#: donations/models/common.py:31 donations/models/donors.py:162
+#: donations/models/ngos.py:285 donations/models/ngos.py:576
+#: partners/models.py:82 users/models.py:98
 msgid "date created"
 msgstr "ամսաթիվը ստեղծվել է"
 
-#: donations/admin/ngos.py:328 donations/models/ngos.py:183
+#: donations/admin/ngos.py:328 donations/models/ngos.py:188
 msgid "NGO Hub organization ID"
 msgstr "NGO Hub կազմակերպության նույնականացման համար"
 
-#: donations/admin/ngos.py:329 donations/models/ngos.py:203
+#: donations/admin/ngos.py:329 donations/models/ngos.py:208
 msgid "VAT ID"
 msgstr "ԱԱՀ նույնականացման համար"
 
-#: donations/admin/ngos.py:330 donations/models/ngos.py:194
+#: donations/admin/ngos.py:330 donations/models/ngos.py:199
 msgid "registration number"
 msgstr "գրանցման համարը"
 
@@ -376,33 +376,33 @@ msgstr "գրանցման համարը"
 msgid "NGO email"
 msgstr "էլ. փոստ"
 
-#: donations/admin/ngos.py:332 donations/models/donors.py:104
-#: donations/models/ngos.py:237
+#: donations/admin/ngos.py:332 donations/models/donors.py:106
+#: donations/models/ngos.py:242
 msgid "telephone"
 msgstr "հեռախոս"
 
-#: donations/admin/ngos.py:333 donations/models/ngos.py:242
+#: donations/admin/ngos.py:333 donations/models/ngos.py:247
 msgid "website"
 msgstr "վեբկայք"
 
-#: donations/admin/ngos.py:334 donations/models/ngos.py:245 users/models.py:89
+#: donations/admin/ngos.py:334 donations/models/ngos.py:250 users/models.py:90
 msgid "is verified"
 msgstr "վավերացված է"
 
-#: donations/admin/ngos.py:335 donations/models/ngos.py:254
+#: donations/admin/ngos.py:335 donations/models/ngos.py:259
 #: partners/models.py:45
 msgid "is active"
 msgstr "ակտիվ է"
 
-#: donations/admin/ngos.py:336 donations/models/ngos.py:274
+#: donations/admin/ngos.py:336 donations/models/ngos.py:279
 msgid "presence in the ANAF Cult Registry"
 msgstr ""
 
-#: donations/admin/ngos.py:337 donations/models/ngos.py:271
+#: donations/admin/ngos.py:337 donations/models/ngos.py:276
 msgid "became absent from the ANAF Cult Registry"
 msgstr ""
 
-#: donations/admin/ngos.py:338 donations/models/ngos.py:265
+#: donations/admin/ngos.py:338 donations/models/ngos.py:270
 msgid "last completed check in the ANAF Cult Registry"
 msgstr ""
 
@@ -557,7 +557,7 @@ msgid "Address"
 msgstr "հասցե"
 
 #: donations/forms/ngo_account.py:32 donations/forms/redirection.py:33
-#: donations/views/api_download.py:52 donations/views/ngo_account_filters.py:75
+#: donations/views/api_download.py:52 donations/views/ngo_account_filters.py:76
 #: templates/v2/form/redirection-open.html:115
 msgid "Locality"
 msgstr ""
@@ -565,7 +565,7 @@ msgstr ""
 #: donations/forms/ngo_account.py:34 donations/forms/redirection.py:32
 #: donations/views/api_download.py:53
 #: donations/views/dashboard/ngo_dashboard.py:58
-#: donations/views/ngo_account_filters.py:50
+#: donations/views/ngo_account_filters.py:51
 #: templates/v2/ngo-account/my-organization/ngo-presentation.html:128
 msgid "County"
 msgstr "Շրջան"
@@ -706,13 +706,13 @@ msgstr "Հարկ"
 msgid "Apartment"
 msgstr "Բնակարան"
 
-#: donations/forms/redirection.py:35 donations/views/ngo_account_filters.py:102
+#: donations/forms/redirection.py:35 donations/views/ngo_account_filters.py:103
 #, fuzzy
 #| msgid "two years"
 msgid "Two years"
 msgstr "երկու տարի"
 
-#: donations/forms/redirection.py:36 donations/models/donors.py:126
+#: donations/forms/redirection.py:36 donations/models/donors.py:128
 msgid "ANAF GDPR"
 msgstr ""
 
@@ -795,8 +795,8 @@ msgstr ""
 msgid "status"
 msgstr "կարգավիճակ"
 
-#: donations/models/byof.py:85 donations/models/ngos.py:281
-#: donations/models/ngos.py:572 partners/models.py:83 users/models.py:98
+#: donations/models/byof.py:85 donations/models/ngos.py:286
+#: donations/models/ngos.py:577 partners/models.py:83 users/models.py:99
 msgid "date updated"
 msgstr "ամսաթիվը թարմացվել է"
 
@@ -832,117 +832,117 @@ msgstr "Ավարտման ամսաթիվ"
 msgid "Filename cache"
 msgstr "Ֆայլի անվան քեշ"
 
-#: donations/models/donors.py:60
+#: donations/models/donors.py:62
 msgid "wage"
 msgstr "աշխատավարձ"
 
-#: donations/models/donors.py:61
+#: donations/models/donors.py:63
 msgid "pension"
 msgstr "կենսաթոշակ"
 
-#: donations/models/donors.py:65
+#: donations/models/donors.py:67
 msgid "is available"
 msgstr ""
 
-#: donations/models/donors.py:66
+#: donations/models/donors.py:68
 msgid "If the donation is available on the platform (not removed)"
 msgstr ""
 
-#: donations/models/donors.py:72 donations/models/jobs.py:20
+#: donations/models/donors.py:74 donations/models/jobs.py:20
 msgid "cause"
 msgstr ""
 
-#: donations/models/donors.py:75 donations/views/download_donations/main.py:188
+#: donations/models/donors.py:77 donations/views/download_donations/main.py:192
 msgid "last name"
 msgstr "ազգանուն"
 
-#: donations/models/donors.py:78 donations/views/download_donations/main.py:189
+#: donations/models/donors.py:80 donations/views/download_donations/main.py:193
 msgid "first name"
 msgstr "անուն"
 
-#: donations/models/donors.py:80
+#: donations/models/donors.py:82
 msgid "initials"
 msgstr "սկզբնատառերը"
 
-#: donations/models/donors.py:82 donations/views/download_donations/main.py:191
+#: donations/models/donors.py:84 donations/views/download_donations/main.py:195
 msgid "CNP"
 msgstr "Վկայագրված բուժքույր"
 
-#: donations/models/donors.py:85 donations/views/download_donations/main.py:196
+#: donations/models/donors.py:87 donations/views/download_donations/main.py:200
 msgid "city"
 msgstr "քաղաք"
 
-#: donations/models/donors.py:93 donations/models/ngos.py:226
-#: donations/views/download_donations/main.py:195
+#: donations/models/donors.py:95 donations/models/ngos.py:231
+#: donations/views/download_donations/main.py:199
 msgid "county"
 msgstr "մարզ"
 
-#: donations/models/donors.py:100 donations/models/ngos.py:216
+#: donations/models/donors.py:102 donations/models/ngos.py:221
 msgid "address"
 msgstr "հասցե"
 
-#: donations/models/donors.py:112 donations/models/ngos.py:236
-#: donations/views/download_donations/main.py:194
+#: donations/models/donors.py:114 donations/models/ngos.py:241
+#: donations/views/download_donations/main.py:198
 msgid "email"
 msgstr "էլ. փոստ"
 
-#: donations/models/donors.py:120 donations/views/api_download.py:63
+#: donations/models/donors.py:122 donations/views/api_download.py:63
 #: donations/views/api_download.py:64
 msgid "anonymous"
 msgstr "անանուն"
 
-#: donations/models/donors.py:123
+#: donations/models/donors.py:125
 msgid "If the user would like the ngo to see the donation"
 msgstr "Թե օգտատերը ցանկանում է, որ ՀԿ-ն տեսնի նվիրատվությունը"
 
-#: donations/models/donors.py:128
+#: donations/models/donors.py:130
 msgid "If the user agrees for ANAF to share their data with the NGO"
 msgstr ""
 
-#: donations/models/donors.py:133
+#: donations/models/donors.py:135
 msgid "income type"
 msgstr "եկամտի տեսակը"
 
-#: donations/models/donors.py:142
+#: donations/models/donors.py:144
 msgid "two years"
 msgstr "երկու տարի"
 
-#: donations/models/donors.py:144
+#: donations/models/donors.py:146
 msgid "If the user wants to donate for 2 years"
 msgstr "Եթե օգտատերը ցանկանում է նվիրատվություն անել 2 տարի"
 
-#: donations/models/donors.py:147
+#: donations/models/donors.py:149
 msgid "Geo IP"
 msgstr "Geo IP"
 
-#: donations/models/donors.py:149
-#: donations/views/download_donations/main.py:204
+#: donations/models/donors.py:151
+#: donations/views/download_donations/main.py:208
 msgid "filename"
 msgstr "ֆայլի անունը"
 
-#: donations/models/donors.py:150
+#: donations/models/donors.py:152
 msgid "has signed"
 msgstr "ստորագրել է"
 
-#: donations/models/donors.py:153
+#: donations/models/donors.py:155
 msgid "PDF file"
 msgstr "PDF ֆայլ"
 
-#: donations/models/donors.py:167
+#: donations/models/donors.py:169
 msgid "date personal data removal started"
 msgstr ""
 
-#: donations/models/donors.py:172
+#: donations/models/donors.py:174
 #, fuzzy
 #| msgid "description"
 msgid "date personal data removed"
 msgstr "նկարագրություն"
 
-#: donations/models/donors.py:186
+#: donations/models/donors.py:188
 msgid "donor"
 msgstr "դոնոր"
 
-#: donations/models/donors.py:187
+#: donations/models/donors.py:189
 msgid "donors"
 msgstr "դոնորներ"
 
@@ -994,137 +994,137 @@ msgstr "աշխատանք"
 msgid "jobs"
 msgstr "աշխատանքներ"
 
-#: donations/models/ngos.py:93
+#: donations/models/ngos.py:98
 #, python-format
 msgid ""
 "'%(value)s' is not a valid identifier. The identifier must look like "
 "%(sample)s"
 msgstr ""
 
-#: donations/models/ngos.py:189 donations/models/ngos.py:190
+#: donations/models/ngos.py:194 donations/models/ngos.py:195
 msgid "Last NGO Hub update"
 msgstr "NGO Hub-ի վերջին թարմացումը"
 
-#: donations/models/ngos.py:211
+#: donations/models/ngos.py:216
 #, fuzzy
 #| msgid "registration number"
 msgid "the registration number is valid"
 msgstr "գրանցման համարը"
 
-#: donations/models/ngos.py:218
+#: donations/models/ngos.py:223
 msgid "locality"
 msgstr ""
 
-#: donations/models/ngos.py:234
+#: donations/models/ngos.py:239
 msgid "active region"
 msgstr "ակտիվ տարածաշրջան"
 
-#: donations/models/ngos.py:239
+#: donations/models/ngos.py:244
 #, fuzzy
 #| msgid "display ordering"
 msgid "display email"
 msgstr "ցուցադրման պատվեր"
 
-#: donations/models/ngos.py:240
+#: donations/models/ngos.py:245
 #, fuzzy
 #| msgid "display ordering"
 msgid "display phone"
 msgstr "ցուցադրման պատվեր"
 
-#: donations/models/ngos.py:249
+#: donations/models/ngos.py:254
 msgid "has special status"
 msgstr "ունի հատուկ կարգավիճակ"
 
-#: donations/models/ngos.py:251
+#: donations/models/ngos.py:256
 #, fuzzy
 #| msgid "Go to account"
 msgid "has online tax account"
 msgstr "Գնալ դեպի օգտահաշիվ"
 
-#: donations/models/ngos.py:258
+#: donations/models/ngos.py:263
 msgid "last started check in the ANAF Cult Registry"
 msgstr ""
 
-#: donations/models/ngos.py:268
+#: donations/models/ngos.py:273
 msgid "pause checking the ANAF Cult Registry"
 msgstr ""
 
-#: donations/models/ngos.py:277
+#: donations/models/ngos.py:282
 msgid "acknowledge missing ANAF Cult Registry info"
 msgstr ""
 
-#: donations/models/ngos.py:290 partners/models.py:68
+#: donations/models/ngos.py:303 partners/models.py:68
 #: redirectioneaza/context_processors/headers.py:63
 #: redirectioneaza/settings/unfold.py:112
 msgid "NGOs"
 msgstr "ՀԿ-ներ"
 
-#: donations/models/ngos.py:501
+#: donations/models/ngos.py:506
 msgid "public"
 msgstr ""
 
-#: donations/models/ngos.py:502
+#: donations/models/ngos.py:507
 #, fuzzy
 #| msgid "old password"
 msgid "unlisted"
 msgstr "հին գաղտնաբառ"
 
-#: donations/models/ngos.py:503
+#: donations/models/ngos.py:508
 msgid "private"
 msgstr ""
 
-#: donations/models/ngos.py:525
+#: donations/models/ngos.py:530
 msgid "is main cause"
 msgstr ""
 
-#: donations/models/ngos.py:526
+#: donations/models/ngos.py:531
 msgid "allow online collection"
 msgstr ""
 
-#: donations/models/ngos.py:529
+#: donations/models/ngos.py:534
 msgid "form visibility"
 msgstr ""
 
-#: donations/models/ngos.py:539
+#: donations/models/ngos.py:544
 msgid "logo"
 msgstr "լոգո"
 
-#: donations/models/ngos.py:547
+#: donations/models/ngos.py:552
 msgid "slug"
 msgstr "slug"
 
-#: donations/models/ngos.py:556 partners/models.py:30 stats/models.py:7
+#: donations/models/ngos.py:561 partners/models.py:30 stats/models.py:7
 msgid "name"
 msgstr "անուն"
 
-#: donations/models/ngos.py:557
+#: donations/models/ngos.py:562
 msgid "description"
 msgstr "նկարագրություն"
 
-#: donations/models/ngos.py:559
+#: donations/models/ngos.py:564
 msgid "bank account"
 msgstr "բանկային հաշիվ"
 
-#: donations/models/ngos.py:561
+#: donations/models/ngos.py:566
 #, fuzzy
 #| msgid "Contact"
 msgid "notifications email"
 msgstr "Կապ"
 
-#: donations/models/ngos.py:564
+#: donations/models/ngos.py:569
 #, fuzzy
 #| msgid "form with prefilled ngo data"
 msgid "form with prefilled cause"
 msgstr "ձևաթուղթ՝ նախապես լրացված ՀԿ-ի տվյալներով"
 
-#: donations/models/ngos.py:582 donations/views/ngo_account_filters.py:154
-#: partners/admin.py:49 partners/models.py:182
+#: donations/models/ngos.py:591 donations/views/ngo_account_filters.py:155
+#: partners/admin.py:49 partners/models.py:178
 #: templates/v2/ngo-account/archives/list-header.html:13
 #: templates/v2/ngo-account/causes/list-header.html:4
 msgid "Cause"
 msgstr ""
 
-#: donations/models/ngos.py:583 donations/views/ngo_account/causes.py:181
+#: donations/models/ngos.py:592 donations/views/ngo_account/causes.py:181
 #: donations/views/ngo_account/causes.py:232 partners/admin.py:50
 #: partners/models.py:75 redirectioneaza/settings/unfold.py:118
 #: templates/v2/ngo-account/causes/main.html:11
@@ -1162,11 +1162,11 @@ msgstr "հին գաղտնաբառ"
 msgid "Change to private"
 msgstr "հին գաղտնաբառ"
 
-#: donations/templatetags/cause_action_menu.py:89
+#: donations/templatetags/cause_action_menu.py:87
 msgid "Cause doesn't exist"
 msgstr ""
 
-#: donations/templatetags/cause_action_menu.py:90
+#: donations/templatetags/cause_action_menu.py:88
 #: donations/templatetags/redirection_action_menu.py:72
 #, fuzzy
 #| msgid "description"
@@ -1199,7 +1199,7 @@ msgid "This action cannot be undone."
 msgstr ""
 
 #: donations/templatetags/redirection_action_menu.py:40
-#: donations/views/ngo_account/redirections.py:332
+#: donations/views/ngo_account/redirections.py:334
 #, fuzzy
 #| msgid "Successful tasks"
 msgid "Disable redirection"
@@ -1429,14 +1429,14 @@ msgstr ""
 msgid "An unknown error occurred while generating the CSV file."
 msgstr ""
 
-#: donations/views/common/misc.py:62
+#: donations/views/common/misc.py:59
 #, python-format
 msgid "%(time)d hour"
 msgid_plural "%(time)d hours"
 msgstr[0] ""
 msgstr[1] ""
 
-#: donations/views/common/misc.py:68
+#: donations/views/common/misc.py:65
 #, python-format
 msgid "%(time)d minute"
 msgid_plural "%(time)d minutes"
@@ -1561,63 +1561,63 @@ msgstr ""
 msgid "Invalid items in header: %(invalid)s"
 msgstr ""
 
-#: donations/views/download_donations/main.py:80
+#: donations/views/download_donations/main.py:84
 msgid "Documents ready for download"
 msgstr "Ներբեռնման համար պատրաստ փաստաթղթերը"
 
-#: donations/views/download_donations/main.py:187
+#: donations/views/download_donations/main.py:191
 msgid "no."
 msgstr "ոչ:"
 
-#: donations/views/download_donations/main.py:190
+#: donations/views/download_donations/main.py:194
 msgid "initial"
 msgstr "սկզբնական"
 
-#: donations/views/download_donations/main.py:192
+#: donations/views/download_donations/main.py:196
 msgid "duplicate"
 msgstr "կրկնօրինակել"
 
-#: donations/views/download_donations/main.py:193
+#: donations/views/download_donations/main.py:197
 msgid "phone"
 msgstr "հեռախոս"
 
-#: donations/views/download_donations/main.py:197
+#: donations/views/download_donations/main.py:201
 msgid "full address"
 msgstr "ամբողջական հասցե"
 
-#: donations/views/download_donations/main.py:198
+#: donations/views/download_donations/main.py:202
 msgid "street name"
 msgstr "փողոցի անվանումը"
 
-#: donations/views/download_donations/main.py:199
+#: donations/views/download_donations/main.py:203
 msgid "street number"
 msgstr "փողոցի համարը"
 
-#: donations/views/download_donations/main.py:200
+#: donations/views/download_donations/main.py:204
 msgid "building"
 msgstr "շենք"
 
-#: donations/views/download_donations/main.py:201
+#: donations/views/download_donations/main.py:205
 msgid "entrance"
 msgstr "մուտք"
 
-#: donations/views/download_donations/main.py:202
+#: donations/views/download_donations/main.py:206
 msgid "floor"
 msgstr "հարկ"
 
-#: donations/views/download_donations/main.py:203
+#: donations/views/download_donations/main.py:207
 msgid "apartment"
 msgstr "բնակարան"
 
-#: donations/views/download_donations/main.py:205 stats/models.py:9
+#: donations/views/download_donations/main.py:209 stats/models.py:9
 msgid "date"
 msgstr "ամսաթիվ"
 
-#: donations/views/download_donations/main.py:206
+#: donations/views/download_donations/main.py:210
 msgid "duration"
 msgstr "տևողություն"
 
-#: donations/views/download_donations/main.py:207
+#: donations/views/download_donations/main.py:211
 msgid "anaf gdpr"
 msgstr ""
 
@@ -1628,7 +1628,7 @@ msgstr ""
 
 #: donations/views/ngo_account/byof.py:56
 #: donations/views/ngo_account/causes.py:153
-#: donations/views/ngo_account/redirections.py:125
+#: donations/views/ngo_account/redirections.py:127
 msgid "You need to add your NGO's information first."
 msgstr ""
 
@@ -1668,7 +1668,7 @@ msgid "You need to first create the form with the organization's details."
 msgstr "NGO Hub կազմակերպության նույնականացման համար"
 
 #: donations/views/ngo_account/causes.py:106
-#: donations/views/redirections.py:227
+#: donations/views/redirections.py:228
 msgid "There are some errors on the redirection form."
 msgstr ""
 
@@ -1754,38 +1754,38 @@ msgstr ""
 msgid "Redirections"
 msgstr "Ընտրանքներ"
 
-#: donations/views/ngo_account/redirections.py:179
+#: donations/views/ngo_account/redirections.py:181
 #: templates/v2/ngo-account/archives/main.html:6
 msgid "Archives history"
 msgstr ""
 
-#: donations/views/ngo_account/redirections.py:226
+#: donations/views/ngo_account/redirections.py:228
 #, fuzzy
 #| msgid "Options"
 msgid "Redirections downloads"
 msgstr "Ընտրանքներ"
 
-#: donations/views/ngo_account/redirections.py:271
+#: donations/views/ngo_account/redirections.py:273
 #: templates/v2/emails/ngo/download-archive/main.html:21
 #, fuzzy
 #| msgid "Sign In Error"
 msgid "Download archive"
 msgstr "Մուտք գործելու սխալ"
 
-#: donations/views/ngo_account/redirections.py:307
+#: donations/views/ngo_account/redirections.py:309
 #, fuzzy
 #| msgid "Sign In Error"
 msgid "Download donor form"
 msgstr "Մուտք գործելու սխալ"
 
-#: donations/views/ngo_account/redirections.py:318
-#: donations/views/ngo_account/redirections.py:347
+#: donations/views/ngo_account/redirections.py:320
+#: donations/views/ngo_account/redirections.py:349
 #, fuzzy
 #| msgid "NGO Hub organization ID"
 msgid "Your organization is not active"
 msgstr "NGO Hub կազմակերպության նույնականացման համար"
 
-#: donations/views/ngo_account/redirections.py:363
+#: donations/views/ngo_account/redirections.py:365
 #, fuzzy
 #| msgid "The import has been processed."
 msgid ""
@@ -1793,7 +1793,7 @@ msgid ""
 "your list or the ANAF archive."
 msgstr "Ներմուծումը կատարվել է։"
 
-#: donations/views/ngo_account/redirections.py:382
+#: donations/views/ngo_account/redirections.py:384
 msgid "Warning regarding the redirection form"
 msgstr ""
 
@@ -1804,64 +1804,64 @@ msgstr ""
 msgid "Account settings"
 msgstr "ամսաթիվը ստեղծվել է"
 
-#: donations/views/ngo_account_filters.py:30
+#: donations/views/ngo_account_filters.py:31
 #, fuzzy
 #| msgid "two years"
 msgid "Years"
 msgstr "երկու տարի"
 
-#: donations/views/ngo_account_filters.py:94
+#: donations/views/ngo_account_filters.py:95
 msgid "Period"
 msgstr ""
 
-#: donations/views/ngo_account_filters.py:101
+#: donations/views/ngo_account_filters.py:102
 #, fuzzy
 #| msgid "two years"
 msgid "One year"
 msgstr "երկու տարի"
 
-#: donations/views/ngo_account_filters.py:121
+#: donations/views/ngo_account_filters.py:122
 #: templates/v2/ngo-account/redirections/list-items.html:56
 #, fuzzy
 #| msgid "Sign In"
 msgid "Signed"
 msgstr "Գրանցվել"
 
-#: donations/views/ngo_account_filters.py:122
+#: donations/views/ngo_account_filters.py:123
 #, fuzzy
 #| msgid "has signed"
 msgid "Not signed"
 msgstr "ստորագրել է"
 
-#: donations/views/ngo_account_filters.py:134
+#: donations/views/ngo_account_filters.py:135
 #, fuzzy
 #| msgid "anonymous"
 msgid "Is Anonymous"
 msgstr "անանուն"
 
-#: donations/views/ngo_account_filters.py:141
+#: donations/views/ngo_account_filters.py:142
 #, fuzzy
 #| msgid "anonymous"
 msgid "Anonymous"
 msgstr "անանուն"
 
-#: donations/views/ngo_account_filters.py:142
+#: donations/views/ngo_account_filters.py:143
 #, fuzzy
 #| msgid "anonymous"
 msgid "Not anonymous"
 msgstr "անանուն"
 
-#: donations/views/redirections.py:33
+#: donations/views/redirections.py:69
 #, fuzzy
 #| msgid "Successful tasks"
 msgid "Successful redirection"
 msgstr "Հաջողված առաջադրանքներ"
 
-#: donations/views/redirections.py:301
+#: donations/views/redirections.py:303
 msgid "Un nou formular de redirecționare"
 msgstr ""
 
-#: donations/views/redirections.py:308 donations/views/redirections.py:328
+#: donations/views/redirections.py:310 donations/views/redirections.py:330
 msgid "Formularul tău de redirecționare"
 msgstr ""
 
@@ -1974,7 +1974,7 @@ msgid ""
 "The email address of the user who will be the administering the Partner."
 msgstr ""
 
-#: partners/admin.py:80 partners/models.py:89 users/models.py:81
+#: partners/admin.py:80 partners/models.py:89 users/models.py:82
 msgid "Partner"
 msgstr "Գործընկեր"
 
@@ -2066,37 +2066,37 @@ msgstr "ունի մաքսային նշում"
 msgid "display ordering"
 msgstr "ցուցադրման պատվեր"
 
-#: partners/models.py:142 partners/models.py:176
+#: partners/models.py:140 partners/models.py:172
 #, fuzzy
 #| msgid "Partner"
 msgid "partner"
 msgstr "Գործընկեր"
 
-#: partners/models.py:154 partners/models.py:188
+#: partners/models.py:152 partners/models.py:184
 #, fuzzy
 #| msgid "display ordering"
 msgid "display order"
 msgstr "ցուցադրման պատվեր"
 
-#: partners/models.py:157
+#: partners/models.py:155
 #, fuzzy
 #| msgid "Partner"
 msgid "Partner NGO"
 msgstr "Գործընկեր"
 
-#: partners/models.py:158
+#: partners/models.py:156
 #, fuzzy
 #| msgid "Partners"
 msgid "Partner NGOs"
 msgstr "Գործընկերներ"
 
-#: partners/models.py:191
+#: partners/models.py:187
 #, fuzzy
 #| msgid "Partners"
 msgid "Partner Cause"
 msgstr "Գործընկերներ"
 
-#: partners/models.py:192
+#: partners/models.py:188
 #, fuzzy
 #| msgid "Partners"
 msgid "Partner Causes"
@@ -2332,7 +2332,7 @@ msgstr "Ստեղծել նվիրատվությունների արխիվ"
 msgid "Donation downloads"
 msgstr "Նվիրատվություններ"
 
-#: redirectioneaza/settings/unfold.py:182 users/models.py:211
+#: redirectioneaza/settings/unfold.py:182 users/models.py:212
 msgid "Groups"
 msgstr "Խմբեր"
 
@@ -2885,6 +2885,39 @@ msgstr "Վերբեռնված է"
 msgid "Clear search"
 msgstr ""
 
+#: templates/v2/components/ngo-contact-notice.html:7
+#: templates/v2/components/ngo-contact-notice.html:12
+#: templates/v2/emails/components/ngo-contact-notice.txt:3
+msgid "Do you need changes or clarifications regarding the redirection form?"
+msgstr ""
+
+#: templates/v2/components/ngo-contact-notice.html:14
+#: templates/v2/emails/components/ngo-contact-notice.txt:5
+#, fuzzy, python-format
+#| msgid "Welcome to redirectioneaza.ro"
+msgid "Contact the organization %(ngo_link)s directly if:"
+msgstr "Բարի գալուստ redirectioneaza.ro"
+
+#: templates/v2/components/ngo-contact-notice.html:22
+#: templates/v2/emails/components/ngo-contact-notice.txt:9
+msgid "You want to check whether the organization received the form."
+msgstr ""
+
+#: templates/v2/components/ngo-contact-notice.html:23
+#: templates/v2/emails/components/ngo-contact-notice.txt:10
+msgid "You found an error in the completed form."
+msgstr ""
+
+#: templates/v2/components/ngo-contact-notice.html:24
+#: templates/v2/emails/components/ngo-contact-notice.txt:11
+msgid "You filled out the form twice."
+msgstr ""
+
+#: templates/v2/components/ngo-contact-notice.html:25
+#: templates/v2/emails/components/ngo-contact-notice.txt:12
+msgid "You want to withdraw the form."
+msgstr ""
+
 #: templates/v2/components/notifications/message.html:31
 msgid "Close"
 msgstr ""
@@ -3135,8 +3168,8 @@ msgstr ""
 
 #: templates/v2/emails/donor/redirection-sans-signature/main.html:67
 #: templates/v2/emails/donor/redirection-sans-signature/main.txt:32
-#: templates/v2/emails/donor/redirection-with-signature/main.html:47
-#: templates/v2/emails/donor/redirection-with-signature/main.txt:31
+#: templates/v2/emails/donor/redirection-with-signature/main.html:49
+#: templates/v2/emails/donor/redirection-with-signature/main.txt:33
 #: templates/v2/emails/donor/removed-redirection-admin/main.html:24
 #: templates/v2/emails/donor/removed-redirection-admin/main.txt:16
 #: templates/v2/emails/donor/removed-redirection-ngo/main.html:43
@@ -3500,6 +3533,60 @@ msgstr "Մուտք գործել NGO Hub-ի միջոցով"
 msgid "Send the form"
 msgstr "Մուտք գործելու սխալ"
 
+#: templates/v2/form/success/signed.html:4
+msgid "Thank you! Part of your income tax will go to the cause you believe in"
+msgstr ""
+
+#: templates/v2/form/success/signed.html:10
+msgid ""
+"Your form has been sent to the organization, and they will take care of "
+"submitting it to the tax office. You will receive a copy of it by email "
+"shortly."
+msgstr ""
+
+#: templates/v2/form/success/signed.html:27
+#: templates/v2/form/success/unsigned.html:96
+msgid ""
+"Together we can make a positive change in society, that's why we need as "
+"many people like you as possible. See below how you can contribute more."
+msgstr ""
+
+#: templates/v2/form/success/unsigned.html:4
+msgid "You are one step closer to redirecting your income tax..."
+msgstr ""
+
+#: templates/v2/form/success/unsigned.html:10
+msgid ""
+"We have generated the form with your data. Next, it needs to be signed and "
+"sent. See below, or in the email, the steps you need to follow."
+msgstr ""
+
+#: templates/v2/form/success/unsigned.html:30
+msgid "After you print and sign the form, you have the following options:"
+msgstr ""
+
+#: templates/v2/form/success/unsigned.html:41
+msgid ""
+"You scan and send it by email to the NGO, and they will take care of "
+"submitting it. The NGO's email address is:"
+msgstr ""
+
+#: templates/v2/form/success/unsigned.html:54
+msgid ""
+"You send it by post with a registered letter to the tax office (ANAF) you "
+"belong to."
+msgstr ""
+
+#: templates/v2/form/success/unsigned.html:59
+msgid "Search for the office you belong to in this list;"
+msgstr ""
+
+#: templates/v2/form/success/unsigned.html:72
+msgid ""
+"You send it by post or courier to the NGO's address, and they will take care "
+"of submitting it. Their address is:"
+msgstr ""
+
 #: templates/v2/form/success/unsigned.html:77
 #, fuzzy
 #| msgid "county"
@@ -3711,6 +3798,10 @@ msgstr "Մուտք գործելու սխալ"
 #| msgid "Form"
 msgid "Form data"
 msgstr "հարցաթերթ"
+
+#: templates/v2/ngo-account/cause/form.html:19
+msgid "For filling in the form, we will use the following organization data:"
+msgstr ""
 
 #: templates/v2/ngo-account/cause/form.html:24
 #, fuzzy
@@ -4027,6 +4118,38 @@ msgstr "NGO Hub կազմակերպության նույնականացման հա
 #| msgid "NGO Hub organization ID"
 msgid "Organization logo"
 msgstr "NGO Hub կազմակերպության նույնականացման համար"
+
+#: templates/v2/ngo-account/my-organization/ngo-form.html:14
+msgid ""
+"This is the name of your organization. It will be displayed on the public "
+"page of the main form as well as all the other forms created by your "
+"organization."
+msgstr ""
+
+#: templates/v2/ngo-account/my-organization/ngo-form.html:20
+msgid ""
+"Choose a text that best describes your organization. This will be displayed "
+"on the public page of the main form as well as all the other forms created "
+"by your organization."
+msgstr ""
+
+#: templates/v2/ngo-account/my-organization/ngo-form.html:26
+msgid ""
+"The logo of the organization will be displayed on the public page of the "
+"main form as well as all the other forms created by your organization."
+msgstr ""
+
+#: templates/v2/ngo-account/my-organization/ngo-presentation.html:38
+#, fuzzy
+#| msgid "filename"
+msgid "Official data"
+msgstr "ֆայլի անունը"
+
+#: templates/v2/ngo-account/my-organization/ngo-presentation.html:39
+msgid ""
+"This data will appear on the filled-out form and, if you activate online "
+"signing, on the archive generated for ANAF."
+msgstr ""
 
 #: templates/v2/ngo-account/my-organization/ngo-presentation.html:48
 #, fuzzy
@@ -4505,49 +4628,49 @@ msgstr "վավերացված է"
 msgid "Is NGO Hub User"
 msgstr "NGO Hub-ի վերջին թարմացումը"
 
-#: users/models.py:40 users/tests.py:36
+#: users/models.py:41 users/tests.py:36
 msgid "Superuser must have is_staff=True."
 msgstr "Գերօգտատերը պետք է ունենա is_staff=True:"
 
-#: users/models.py:42 users/tests.py:39
+#: users/models.py:43 users/tests.py:39
 msgid "Superuser must have is_superuser=True."
 msgstr "Գերօգտագործողը պետք է ունենա is_superuser= True:"
 
-#: users/models.py:58
+#: users/models.py:59
 msgid "username"
 msgstr "օգտանուն"
 
-#: users/models.py:61
+#: users/models.py:62
 msgid "We do not use this field"
 msgstr "Մենք չենք օգտագործում այս դաշտը"
 
-#: users/models.py:68
+#: users/models.py:69
 msgid "email address"
 msgstr "էլ. փոստի հասցեն"
 
-#: users/models.py:69
+#: users/models.py:70
 msgid "is ngohub user"
 msgstr ""
 
-#: users/models.py:91
+#: users/models.py:92
 msgid "validation token"
 msgstr "վավերացման նշան"
 
-#: users/models.py:93
+#: users/models.py:94
 msgid "validation token timestamp"
 msgstr "վավերացման նշանի ժամանակի դրոշմ"
 
-#: users/models.py:95
+#: users/models.py:96
 msgid "old password"
 msgstr "հին գաղտնաբառ"
 
-#: users/models.py:181
+#: users/models.py:182
 #, fuzzy
 #| msgid "Sign In Error"
 msgid "Invalid filter parameters"
 msgstr "Մուտք գործելու սխալ"
 
-#: users/models.py:210
+#: users/models.py:211
 msgid "Group"
 msgstr "Խումբ"
 
@@ -4685,7 +4808,7 @@ msgstr "ID համարը պետք է պարունակի միայն թվանշան
 msgid "The ID number must be between 2 and 10 digits long"
 msgstr "ID համարը պետք է լինի 2-ից 10 նիշ"
 
-#: utils/text/registration_number.py:105
+#: utils/text/registration_number.py:103
 msgid "The ID number is not valid"
 msgstr "ID համարը վավեր չէ"
 

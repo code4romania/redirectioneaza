@@ -1,0 +1,26 @@
+{% load i18n ngo_helpers %}
+
+{% ngo_link ngo_name ngo_website as ngo_link %}
+
+{% if is_email %}
+  <h2>
+    {% trans "Do you need changes or clarifications regarding the redirection form?" %}
+  </h2>
+  <p>
+{% else %}
+  <p class="mt-12 text-base text-gray-900">
+    {% trans "Do you need changes or clarifications regarding the redirection form?" %}
+{% endif %}
+  {% blocktranslate trimmed %}
+    Contact the organization {{ ngo_link }} directly if:
+  {% endblocktranslate %}
+</p>
+
+<ul
+  {% if is_email %}style="list-style: disc outside;"
+  {% else %}class="mt-2 text-base text-gray-900 list-disc list-outside ps-10 space-y-2"{% endif %}>
+  <li>{% trans "You want to check whether the organization received the form." %}</li>
+  <li>{% trans "You found an error in the completed form." %}</li>
+  <li>{% trans "You filled out the form twice." %}</li>
+  <li>{% trans "You want to withdraw the form." %}</li>
+</ul>

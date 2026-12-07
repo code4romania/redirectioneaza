@@ -28,4 +28,6 @@
 
 {% include "emails/components/extra-hand.txt" %}
 
+{% include "emails/components/ngo-contact-notice.txt" %}
+
 {% trans "Thank you for your involvement!" %}

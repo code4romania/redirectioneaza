@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-02 17:09+0300\n"
+"POT-Creation-Date: 2026-12-01 12:18+0200\n"
 "PO-Revision-Date: 2025-03-27 14:48+0000\n"
 "Last-Translator: Andrei Ioniță <andrei.ionita@commitglobal.org>\n"
 "Language-Team: English <https://translate.commitglobal.org/projects/act4good/"
@@ -41,9 +41,9 @@ msgstr ""
 #: donations/admin/donors.py:251 donations/admin/download_jobs.py:22
 #: donations/admin/download_jobs.py:50 donations/admin/jobs.py:22
 #: donations/admin/jobs.py:55 donations/admin/ngos.py:226
-#: donations/admin/ngos.py:387 donations/models/donors.py:71
+#: donations/admin/ngos.py:387 donations/models/donors.py:73
 #: donations/models/downloads.py:10 donations/models/jobs.py:13
-#: donations/models/ngos.py:289 partners/models.py:148 users/models.py:73
+#: donations/models/ngos.py:302 partners/models.py:146 users/models.py:74
 msgid "NGO"
 msgstr "NGO"
 
@@ -114,7 +114,7 @@ msgstr[1] ""
 
 #: donations/admin/donors.py:111
 #: donations/tests/test_redirection_disable_link_view.py:170
-#: donations/views/ngo_account/redirections.py:375
+#: donations/views/ngo_account/redirections.py:377
 msgid "<Cause no longer available>"
 msgstr ""
 
@@ -246,7 +246,7 @@ msgid "Anonymize old donations"
 msgstr "Number of donations"
 
 #: donations/admin/download_jobs.py:26 donations/admin/jobs.py:32
-#: donations/views/ngo_account_filters.py:114
+#: donations/views/ngo_account_filters.py:115
 #: templates/v2/ngo-account/archives/list-header.html:10
 #: templates/v2/ngo-account/byof/list-header.html:13
 #: templates/v2/ngo-account/redirections-downloads/list-header.html:10
@@ -352,28 +352,28 @@ msgstr "last name"
 msgid "User email"
 msgstr "User Email"
 
-#: donations/admin/ngos.py:326 donations/models/ngos.py:179
+#: donations/admin/ngos.py:326 donations/models/ngos.py:184
 #, fuzzy
 #| msgid "Last name"
 msgid "Legal name"
 msgstr "Last name"
 
 #: donations/admin/ngos.py:327 donations/models/byof.py:84
-#: donations/models/common.py:31 donations/models/donors.py:160
-#: donations/models/ngos.py:280 donations/models/ngos.py:571
-#: partners/models.py:82 users/models.py:97
+#: donations/models/common.py:31 donations/models/donors.py:162
+#: donations/models/ngos.py:285 donations/models/ngos.py:576
+#: partners/models.py:82 users/models.py:98
 msgid "date created"
 msgstr "date created"
 
-#: donations/admin/ngos.py:328 donations/models/ngos.py:183
+#: donations/admin/ngos.py:328 donations/models/ngos.py:188
 msgid "NGO Hub organization ID"
 msgstr "NGO Hub organization ID"
 
-#: donations/admin/ngos.py:329 donations/models/ngos.py:203
+#: donations/admin/ngos.py:329 donations/models/ngos.py:208
 msgid "VAT ID"
 msgstr "VAT ID"
 
-#: donations/admin/ngos.py:330 donations/models/ngos.py:194
+#: donations/admin/ngos.py:330 donations/models/ngos.py:199
 msgid "registration number"
 msgstr "registration number"
 
@@ -382,33 +382,33 @@ msgstr "registration number"
 msgid "NGO email"
 msgstr "NGO email"
 
-#: donations/admin/ngos.py:332 donations/models/donors.py:104
-#: donations/models/ngos.py:237
+#: donations/admin/ngos.py:332 donations/models/donors.py:106
+#: donations/models/ngos.py:242
 msgid "telephone"
 msgstr "telephone"
 
-#: donations/admin/ngos.py:333 donations/models/ngos.py:242
+#: donations/admin/ngos.py:333 donations/models/ngos.py:247
 msgid "website"
 msgstr "website"
 
-#: donations/admin/ngos.py:334 donations/models/ngos.py:245 users/models.py:89
+#: donations/admin/ngos.py:334 donations/models/ngos.py:250 users/models.py:90
 msgid "is verified"
 msgstr "is verified"
 
-#: donations/admin/ngos.py:335 donations/models/ngos.py:254
+#: donations/admin/ngos.py:335 donations/models/ngos.py:259
 #: partners/models.py:45
 msgid "is active"
 msgstr "is active"
 
-#: donations/admin/ngos.py:336 donations/models/ngos.py:274
+#: donations/admin/ngos.py:336 donations/models/ngos.py:279
 msgid "presence in the ANAF Cult Registry"
 msgstr ""
 
-#: donations/admin/ngos.py:337 donations/models/ngos.py:271
+#: donations/admin/ngos.py:337 donations/models/ngos.py:276
 msgid "became absent from the ANAF Cult Registry"
 msgstr ""
 
-#: donations/admin/ngos.py:338 donations/models/ngos.py:265
+#: donations/admin/ngos.py:338 donations/models/ngos.py:270
 msgid "last completed check in the ANAF Cult Registry"
 msgstr ""
 
@@ -543,7 +543,7 @@ msgid "Address"
 msgstr "Address"
 
 #: donations/forms/ngo_account.py:32 donations/forms/redirection.py:33
-#: donations/views/api_download.py:52 donations/views/ngo_account_filters.py:75
+#: donations/views/api_download.py:52 donations/views/ngo_account_filters.py:76
 #: templates/v2/form/redirection-open.html:115
 msgid "Locality"
 msgstr "Locality"
@@ -551,7 +551,7 @@ msgstr "Locality"
 #: donations/forms/ngo_account.py:34 donations/forms/redirection.py:32
 #: donations/views/api_download.py:53
 #: donations/views/dashboard/ngo_dashboard.py:58
-#: donations/views/ngo_account_filters.py:50
+#: donations/views/ngo_account_filters.py:51
 #: templates/v2/ngo-account/my-organization/ngo-presentation.html:128
 msgid "County"
 msgstr "County"
@@ -678,11 +678,11 @@ msgstr "Floor"
 msgid "Apartment"
 msgstr "Apartment"
 
-#: donations/forms/redirection.py:35 donations/views/ngo_account_filters.py:102
+#: donations/forms/redirection.py:35 donations/views/ngo_account_filters.py:103
 msgid "Two years"
 msgstr "Two years"
 
-#: donations/forms/redirection.py:36 donations/models/donors.py:126
+#: donations/forms/redirection.py:36 donations/models/donors.py:128
 msgid "ANAF GDPR"
 msgstr "ANAF GDPR"
 
@@ -761,8 +761,8 @@ msgstr ""
 msgid "status"
 msgstr "status"
 
-#: donations/models/byof.py:85 donations/models/ngos.py:281
-#: donations/models/ngos.py:572 partners/models.py:83 users/models.py:98
+#: donations/models/byof.py:85 donations/models/ngos.py:286
+#: donations/models/ngos.py:577 partners/models.py:83 users/models.py:99
 msgid "date updated"
 msgstr "date updated"
 
@@ -798,117 +798,117 @@ msgstr "date finished"
 msgid "Filename cache"
 msgstr "Filename cache"
 
-#: donations/models/donors.py:60
+#: donations/models/donors.py:62
 msgid "wage"
 msgstr "wage"
 
-#: donations/models/donors.py:61
+#: donations/models/donors.py:63
 msgid "pension"
 msgstr "pension"
 
-#: donations/models/donors.py:65
+#: donations/models/donors.py:67
 msgid "is available"
 msgstr ""
 
-#: donations/models/donors.py:66
+#: donations/models/donors.py:68
 msgid "If the donation is available on the platform (not removed)"
 msgstr ""
 
-#: donations/models/donors.py:72 donations/models/jobs.py:20
+#: donations/models/donors.py:74 donations/models/jobs.py:20
 msgid "cause"
 msgstr "cause"
 
-#: donations/models/donors.py:75 donations/views/download_donations/main.py:188
+#: donations/models/donors.py:77 donations/views/download_donations/main.py:192
 msgid "last name"
 msgstr "last name"
 
-#: donations/models/donors.py:78 donations/views/download_donations/main.py:189
+#: donations/models/donors.py:80 donations/views/download_donations/main.py:193
 msgid "first name"
 msgstr "first name"
 
-#: donations/models/donors.py:80
+#: donations/models/donors.py:82
 msgid "initials"
 msgstr "initials"
 
-#: donations/models/donors.py:82 donations/views/download_donations/main.py:191
+#: donations/models/donors.py:84 donations/views/download_donations/main.py:195
 msgid "CNP"
 msgstr "CNP"
 
-#: donations/models/donors.py:85 donations/views/download_donations/main.py:196
+#: donations/models/donors.py:87 donations/views/download_donations/main.py:200
 msgid "city"
 msgstr "city"
 
-#: donations/models/donors.py:93 donations/models/ngos.py:226
-#: donations/views/download_donations/main.py:195
+#: donations/models/donors.py:95 donations/models/ngos.py:231
+#: donations/views/download_donations/main.py:199
 msgid "county"
 msgstr "county"
 
-#: donations/models/donors.py:100 donations/models/ngos.py:216
+#: donations/models/donors.py:102 donations/models/ngos.py:221
 msgid "address"
 msgstr "address"
 
-#: donations/models/donors.py:112 donations/models/ngos.py:236
-#: donations/views/download_donations/main.py:194
+#: donations/models/donors.py:114 donations/models/ngos.py:241
+#: donations/views/download_donations/main.py:198
 msgid "email"
 msgstr "email"
 
-#: donations/models/donors.py:120 donations/views/api_download.py:63
+#: donations/models/donors.py:122 donations/views/api_download.py:63
 #: donations/views/api_download.py:64
 msgid "anonymous"
 msgstr "anonymous"
 
-#: donations/models/donors.py:123
+#: donations/models/donors.py:125
 msgid "If the user would like the ngo to see the donation"
 msgstr "If the user would like the ngo to see the donation"
 
-#: donations/models/donors.py:128
+#: donations/models/donors.py:130
 msgid "If the user agrees for ANAF to share their data with the NGO"
 msgstr "If the user agrees for ANAF to share their data with the NGO"
 
-#: donations/models/donors.py:133
+#: donations/models/donors.py:135
 msgid "income type"
 msgstr "income type"
 
-#: donations/models/donors.py:142
+#: donations/models/donors.py:144
 msgid "two years"
 msgstr "two years"
 
-#: donations/models/donors.py:144
+#: donations/models/donors.py:146
 msgid "If the user wants to donate for 2 years"
 msgstr "If the user wants to donate for 2 years"
 
-#: donations/models/donors.py:147
+#: donations/models/donors.py:149
 msgid "Geo IP"
 msgstr "Geo IP"
 
-#: donations/models/donors.py:149
-#: donations/views/download_donations/main.py:204
+#: donations/models/donors.py:151
+#: donations/views/download_donations/main.py:208
 msgid "filename"
 msgstr "filename"
 
-#: donations/models/donors.py:150
+#: donations/models/donors.py:152
 msgid "has signed"
 msgstr "has signed"
 
-#: donations/models/donors.py:153
+#: donations/models/donors.py:155
 msgid "PDF file"
 msgstr "PDF file"
 
-#: donations/models/donors.py:167
+#: donations/models/donors.py:169
 msgid "date personal data removal started"
 msgstr ""
 
-#: donations/models/donors.py:172
+#: donations/models/donors.py:174
 #, fuzzy
 #| msgid "Personal data"
 msgid "date personal data removed"
 msgstr "Personal data"
 
-#: donations/models/donors.py:186
+#: donations/models/donors.py:188
 msgid "donor"
 msgstr "donor"
 
-#: donations/models/donors.py:187
+#: donations/models/donors.py:189
 msgid "donors"
 msgstr "donors"
 
@@ -960,7 +960,7 @@ msgstr "job"
 msgid "jobs"
 msgstr "jobs"
 
-#: donations/models/ngos.py:93
+#: donations/models/ngos.py:98
 #, python-format
 msgid ""
 "'%(value)s' is not a valid identifier. The identifier must look like "
@@ -969,122 +969,122 @@ msgstr ""
 "'%(value)s' is not a valid identifier. The identifier must look like "
 "%(sample)s"
 
-#: donations/models/ngos.py:189 donations/models/ngos.py:190
+#: donations/models/ngos.py:194 donations/models/ngos.py:195
 msgid "Last NGO Hub update"
 msgstr "Last NGO Hub update"
 
-#: donations/models/ngos.py:211
+#: donations/models/ngos.py:216
 #, fuzzy
 #| msgid "registration number"
 msgid "the registration number is valid"
 msgstr "registration number"
 
-#: donations/models/ngos.py:218
+#: donations/models/ngos.py:223
 msgid "locality"
 msgstr "locality"
 
-#: donations/models/ngos.py:234
+#: donations/models/ngos.py:239
 msgid "active region"
 msgstr "active region"
 
-#: donations/models/ngos.py:239
+#: donations/models/ngos.py:244
 msgid "display email"
 msgstr "display email"
 
-#: donations/models/ngos.py:240
+#: donations/models/ngos.py:245
 msgid "display phone"
 msgstr "display phone"
 
-#: donations/models/ngos.py:249
+#: donations/models/ngos.py:254
 msgid "has special status"
 msgstr "has special status"
 
-#: donations/models/ngos.py:251
+#: donations/models/ngos.py:256
 #, fuzzy
 #| msgid "Go to account"
 msgid "has online tax account"
 msgstr "Go to account"
 
-#: donations/models/ngos.py:258
+#: donations/models/ngos.py:263
 msgid "last started check in the ANAF Cult Registry"
 msgstr ""
 
-#: donations/models/ngos.py:268
+#: donations/models/ngos.py:273
 msgid "pause checking the ANAF Cult Registry"
 msgstr ""
 
-#: donations/models/ngos.py:277
+#: donations/models/ngos.py:282
 msgid "acknowledge missing ANAF Cult Registry info"
 msgstr ""
 
-#: donations/models/ngos.py:290 partners/models.py:68
+#: donations/models/ngos.py:303 partners/models.py:68
 #: redirectioneaza/context_processors/headers.py:63
 #: redirectioneaza/settings/unfold.py:112
 msgid "NGOs"
 msgstr "NGOs"
 
-#: donations/models/ngos.py:501
+#: donations/models/ngos.py:506
 msgid "public"
 msgstr ""
 
-#: donations/models/ngos.py:502
+#: donations/models/ngos.py:507
 msgid "unlisted"
 msgstr ""
 
-#: donations/models/ngos.py:503
+#: donations/models/ngos.py:508
 msgid "private"
 msgstr ""
 
-#: donations/models/ngos.py:525
+#: donations/models/ngos.py:530
 msgid "is main cause"
 msgstr ""
 
-#: donations/models/ngos.py:526
+#: donations/models/ngos.py:531
 msgid "allow online collection"
 msgstr "allow online collection"
 
-#: donations/models/ngos.py:529
+#: donations/models/ngos.py:534
 msgid "form visibility"
 msgstr ""
 
-#: donations/models/ngos.py:539
+#: donations/models/ngos.py:544
 msgid "logo"
 msgstr "logo"
 
-#: donations/models/ngos.py:547
+#: donations/models/ngos.py:552
 msgid "slug"
 msgstr "slug"
 
-#: donations/models/ngos.py:556 partners/models.py:30 stats/models.py:7
+#: donations/models/ngos.py:561 partners/models.py:30 stats/models.py:7
 msgid "name"
 msgstr "name"
 
-#: donations/models/ngos.py:557
+#: donations/models/ngos.py:562
 msgid "description"
 msgstr "description"
 
-#: donations/models/ngos.py:559
+#: donations/models/ngos.py:564
 msgid "bank account"
 msgstr "bank account"
 
-#: donations/models/ngos.py:561
+#: donations/models/ngos.py:566
 #, fuzzy
 #| msgid "Donation exports"
 msgid "notifications email"
 msgstr "Donation exports"
 
-#: donations/models/ngos.py:564
+#: donations/models/ngos.py:569
 msgid "form with prefilled cause"
 msgstr "form with prefilled ngo data"
 
-#: donations/models/ngos.py:582 donations/views/ngo_account_filters.py:154
-#: partners/admin.py:49 partners/models.py:182
+#: donations/models/ngos.py:591 donations/views/ngo_account_filters.py:155
+#: partners/admin.py:49 partners/models.py:178
 #: templates/v2/ngo-account/archives/list-header.html:13
 #: templates/v2/ngo-account/causes/list-header.html:4
 msgid "Cause"
 msgstr "Cause"
 
-#: donations/models/ngos.py:583 donations/views/ngo_account/causes.py:181
+#: donations/models/ngos.py:592 donations/views/ngo_account/causes.py:181
 #: donations/views/ngo_account/causes.py:232 partners/admin.py:50
 #: partners/models.py:75 redirectioneaza/settings/unfold.py:118
 #: templates/v2/ngo-account/causes/main.html:11
@@ -1120,13 +1120,13 @@ msgstr "Change owner"
 msgid "Change to private"
 msgstr "Change owner"
 
-#: donations/templatetags/cause_action_menu.py:89
+#: donations/templatetags/cause_action_menu.py:87
 #, fuzzy
 #| msgid "Causes registered"
 msgid "Cause doesn't exist"
 msgstr "NGOs registered"
 
-#: donations/templatetags/cause_action_menu.py:90
+#: donations/templatetags/cause_action_menu.py:88
 #: donations/templatetags/redirection_action_menu.py:72
 #, fuzzy
 #| msgid "Form description"
@@ -1157,7 +1157,7 @@ msgid "This action cannot be undone."
 msgstr ""
 
 #: donations/templatetags/redirection_action_menu.py:40
-#: donations/views/ngo_account/redirections.py:332
+#: donations/views/ngo_account/redirections.py:334
 #, fuzzy
 #| msgid "Successful redirection"
 msgid "Disable redirection"
@@ -1366,14 +1366,14 @@ msgstr "An error occurred while creating the user: %(error)s"
 msgid "An unknown error occurred while generating the CSV file."
 msgstr "An error occurred while creating the user: %(error)s"
 
-#: donations/views/common/misc.py:62
+#: donations/views/common/misc.py:59
 #, python-format
 msgid "%(time)d hour"
 msgid_plural "%(time)d hours"
 msgstr[0] "%(time)d hour"
 msgstr[1] "%(time)d hours"
 
-#: donations/views/common/misc.py:68
+#: donations/views/common/misc.py:65
 #, python-format
 msgid "%(time)d minute"
 msgid_plural "%(time)d minutes"
@@ -1499,63 +1499,63 @@ msgstr ""
 msgid "Invalid items in header: %(invalid)s"
 msgstr ""
 
-#: donations/views/download_donations/main.py:80
+#: donations/views/download_donations/main.py:84
 msgid "Documents ready for download"
 msgstr "Documents ready for download"
 
-#: donations/views/download_donations/main.py:187
+#: donations/views/download_donations/main.py:191
 msgid "no."
 msgstr "no."
 
-#: donations/views/download_donations/main.py:190
+#: donations/views/download_donations/main.py:194
 msgid "initial"
 msgstr "initial"
 
-#: donations/views/download_donations/main.py:192
+#: donations/views/download_donations/main.py:196
 msgid "duplicate"
 msgstr "duplicate"
 
-#: donations/views/download_donations/main.py:193
+#: donations/views/download_donations/main.py:197
 msgid "phone"
 msgstr "phone"
 
-#: donations/views/download_donations/main.py:197
+#: donations/views/download_donations/main.py:201
 msgid "full address"
 msgstr "full address"
 
-#: donations/views/download_donations/main.py:198
+#: donations/views/download_donations/main.py:202
 msgid "street name"
 msgstr "street name"
 
-#: donations/views/download_donations/main.py:199
+#: donations/views/download_donations/main.py:203
 msgid "street number"
 msgstr "street number"
 
-#: donations/views/download_donations/main.py:200
+#: donations/views/download_donations/main.py:204
 msgid "building"
 msgstr "building"
 
-#: donations/views/download_donations/main.py:201
+#: donations/views/download_donations/main.py:205
 msgid "entrance"
 msgstr "entrance"
 
-#: donations/views/download_donations/main.py:202
+#: donations/views/download_donations/main.py:206
 msgid "floor"
 msgstr "floor"
 
-#: donations/views/download_donations/main.py:203
+#: donations/views/download_donations/main.py:207
 msgid "apartment"
 msgstr "apartment"
 
-#: donations/views/download_donations/main.py:205 stats/models.py:9
+#: donations/views/download_donations/main.py:209 stats/models.py:9
 msgid "date"
 msgstr "date"
 
-#: donations/views/download_donations/main.py:206
+#: donations/views/download_donations/main.py:210
 msgid "duration"
 msgstr "duration"
 
-#: donations/views/download_donations/main.py:207
+#: donations/views/download_donations/main.py:211
 msgid "anaf gdpr"
 msgstr ""
 
@@ -1566,7 +1566,7 @@ msgstr ""
 
 #: donations/views/ngo_account/byof.py:56
 #: donations/views/ngo_account/causes.py:153
-#: donations/views/ngo_account/redirections.py:125
+#: donations/views/ngo_account/redirections.py:127
 msgid "You need to add your NGO's information first."
 msgstr ""
 
@@ -1602,7 +1602,7 @@ msgid "You need to first create the form with the organization's details."
 msgstr ""
 
 #: donations/views/ngo_account/causes.py:106
-#: donations/views/redirections.py:227
+#: donations/views/redirections.py:228
 msgid "There are some errors on the redirection form."
 msgstr "There are some errors on the redirection form."
 
@@ -1684,36 +1684,36 @@ msgstr "There are some errors on the presentation form."
 msgid "Redirections"
 msgstr "Redirections"
 
-#: donations/views/ngo_account/redirections.py:179
+#: donations/views/ngo_account/redirections.py:181
 #: templates/v2/ngo-account/archives/main.html:6
 msgid "Archives history"
 msgstr "Archives history"
 
-#: donations/views/ngo_account/redirections.py:226
+#: donations/views/ngo_account/redirections.py:228
 #, fuzzy
 #| msgid "Redirections"
 msgid "Redirections downloads"
 msgstr "Redirections"
 
-#: donations/views/ngo_account/redirections.py:271
+#: donations/views/ngo_account/redirections.py:273
 #: templates/v2/emails/ngo/download-archive/main.html:21
 msgid "Download archive"
 msgstr "Download archive"
 
-#: donations/views/ngo_account/redirections.py:307
+#: donations/views/ngo_account/redirections.py:309
 #, fuzzy
 #| msgid "Download form"
 msgid "Download donor form"
 msgstr "Download form"
 
-#: donations/views/ngo_account/redirections.py:318
-#: donations/views/ngo_account/redirections.py:347
+#: donations/views/ngo_account/redirections.py:320
+#: donations/views/ngo_account/redirections.py:349
 #, fuzzy
 #| msgid "The organization's contact info"
 msgid "Your organization is not active"
 msgstr "The organization's contact info"
 
-#: donations/views/ngo_account/redirections.py:363
+#: donations/views/ngo_account/redirections.py:365
 #, fuzzy
 #| msgid "The user has been successfully invited."
 msgid ""
@@ -1721,7 +1721,7 @@ msgid ""
 "your list or the ANAF archive."
 msgstr "The user has been successfully invited."
 
-#: donations/views/ngo_account/redirections.py:382
+#: donations/views/ngo_account/redirections.py:384
 #, fuzzy
 #| msgid "There are some errors on the redirection form."
 msgid "Warning regarding the redirection form"
@@ -1732,60 +1732,60 @@ msgstr "There are some errors on the redirection form."
 msgid "Account settings"
 msgstr "Account settings"
 
-#: donations/views/ngo_account_filters.py:30
+#: donations/views/ngo_account_filters.py:31
 #, fuzzy
 #| msgid "2 years"
 msgid "Years"
 msgstr "2 years"
 
-#: donations/views/ngo_account_filters.py:94
+#: donations/views/ngo_account_filters.py:95
 msgid "Period"
 msgstr ""
 
-#: donations/views/ngo_account_filters.py:101
+#: donations/views/ngo_account_filters.py:102
 #, fuzzy
 #| msgid "2 years"
 msgid "One year"
 msgstr "2 years"
 
-#: donations/views/ngo_account_filters.py:121
+#: donations/views/ngo_account_filters.py:122
 #: templates/v2/ngo-account/redirections/list-items.html:56
 msgid "Signed"
 msgstr "Signed"
 
-#: donations/views/ngo_account_filters.py:122
+#: donations/views/ngo_account_filters.py:123
 #, fuzzy
 #| msgid "has signed"
 msgid "Not signed"
 msgstr "has signed"
 
-#: donations/views/ngo_account_filters.py:134
+#: donations/views/ngo_account_filters.py:135
 #, fuzzy
 #| msgid "anonymous"
 msgid "Is Anonymous"
 msgstr "anonymous"
 
-#: donations/views/ngo_account_filters.py:141
+#: donations/views/ngo_account_filters.py:142
 #, fuzzy
 #| msgid "anonymous"
 msgid "Anonymous"
 msgstr "anonymous"
 
-#: donations/views/ngo_account_filters.py:142
+#: donations/views/ngo_account_filters.py:143
 #, fuzzy
 #| msgid "anonymous"
 msgid "Not anonymous"
 msgstr "anonymous"
 
-#: donations/views/redirections.py:33
+#: donations/views/redirections.py:69
 msgid "Successful redirection"
 msgstr "Successful redirection"
 
-#: donations/views/redirections.py:301
+#: donations/views/redirections.py:303
 msgid "Un nou formular de redirecționare"
 msgstr "A new redirection form"
 
-#: donations/views/redirections.py:308 donations/views/redirections.py:328
+#: donations/views/redirections.py:310 donations/views/redirections.py:330
 msgid "Formularul tău de redirecționare"
 msgstr "Your redirection form"
 
@@ -1885,7 +1885,7 @@ msgid ""
 msgstr ""
 "The email address of the user who will be the administering the Partner."
 
-#: partners/admin.py:80 partners/models.py:89 users/models.py:81
+#: partners/admin.py:80 partners/models.py:89 users/models.py:82
 msgid "Partner"
 msgstr "Partner"
 
@@ -1970,27 +1970,27 @@ msgstr "has custom note"
 msgid "display ordering"
 msgstr "display ordering"
 
-#: partners/models.py:142 partners/models.py:176
+#: partners/models.py:140 partners/models.py:172
 msgid "partner"
 msgstr "partner"
 
-#: partners/models.py:154 partners/models.py:188
+#: partners/models.py:152 partners/models.py:184
 msgid "display order"
 msgstr "display order"
 
-#: partners/models.py:157
+#: partners/models.py:155
 msgid "Partner NGO"
 msgstr "Partner NGO"
 
-#: partners/models.py:158
+#: partners/models.py:156
 msgid "Partner NGOs"
 msgstr "Partner NGOs"
 
-#: partners/models.py:191
+#: partners/models.py:187
 msgid "Partner Cause"
 msgstr "Partner Cause"
 
-#: partners/models.py:192
+#: partners/models.py:188
 msgid "Partner Causes"
 msgstr "Partner Causes"
 
@@ -2206,7 +2206,7 @@ msgstr "Generate ANAF Archive"
 msgid "Donation downloads"
 msgstr "Donations"
 
-#: redirectioneaza/settings/unfold.py:182 users/models.py:211
+#: redirectioneaza/settings/unfold.py:182 users/models.py:212
 msgid "Groups"
 msgstr "Groups"
 
@@ -2770,6 +2770,38 @@ msgstr "Upload an image"
 msgid "Clear search"
 msgstr ""
 
+#: templates/v2/components/ngo-contact-notice.html:7
+#: templates/v2/components/ngo-contact-notice.html:12
+#: templates/v2/emails/components/ngo-contact-notice.txt:3
+msgid "Do you need changes or clarifications regarding the redirection form?"
+msgstr "Do you need changes or clarifications regarding the redirection form?"
+
+#: templates/v2/components/ngo-contact-notice.html:14
+#: templates/v2/emails/components/ngo-contact-notice.txt:5
+#, python-format
+msgid "Contact the organization %(ngo_link)s directly if:"
+msgstr "Contact the organization %(ngo_link)s directly if:"
+
+#: templates/v2/components/ngo-contact-notice.html:22
+#: templates/v2/emails/components/ngo-contact-notice.txt:9
+msgid "You want to check whether the organization received the form."
+msgstr "You want to check whether the organization received the form."
+
+#: templates/v2/components/ngo-contact-notice.html:23
+#: templates/v2/emails/components/ngo-contact-notice.txt:10
+msgid "You found an error in the completed form."
+msgstr "You found an error in the completed form."
+
+#: templates/v2/components/ngo-contact-notice.html:24
+#: templates/v2/emails/components/ngo-contact-notice.txt:11
+msgid "You filled out the form twice."
+msgstr "You filled out the form twice."
+
+#: templates/v2/components/ngo-contact-notice.html:25
+#: templates/v2/emails/components/ngo-contact-notice.txt:12
+msgid "You want to withdraw the form."
+msgstr "You want to withdraw the form."
+
 #: templates/v2/components/notifications/message.html:31
 msgid "Close"
 msgstr "Close"
@@ -3082,8 +3114,8 @@ msgstr ""
 
 #: templates/v2/emails/donor/redirection-sans-signature/main.html:67
 #: templates/v2/emails/donor/redirection-sans-signature/main.txt:32
-#: templates/v2/emails/donor/redirection-with-signature/main.html:47
-#: templates/v2/emails/donor/redirection-with-signature/main.txt:31
+#: templates/v2/emails/donor/redirection-with-signature/main.html:49
+#: templates/v2/emails/donor/redirection-with-signature/main.txt:33
 #: templates/v2/emails/donor/removed-redirection-admin/main.html:24
 #: templates/v2/emails/donor/removed-redirection-admin/main.txt:16
 #: templates/v2/emails/donor/removed-redirection-ngo/main.html:43
@@ -3462,7 +3494,7 @@ msgstr ""
 "submitting it to the tax office. You will receive a copy of it by email "
 "shortly."
 
-#: templates/v2/form/success/signed.html:25
+#: templates/v2/form/success/signed.html:27
 #: templates/v2/form/success/unsigned.html:96
 msgid ""
 "Together we can make a positive change in society, that's why we need as "
@@ -4546,49 +4578,49 @@ msgstr "is verified"
 msgid "Is NGO Hub User"
 msgstr "Last NGO Hub update"
 
-#: users/models.py:40 users/tests.py:36
+#: users/models.py:41 users/tests.py:36
 msgid "Superuser must have is_staff=True."
 msgstr "Superuser must have is_staff=True."
 
-#: users/models.py:42 users/tests.py:39
+#: users/models.py:43 users/tests.py:39
 msgid "Superuser must have is_superuser=True."
 msgstr "Superuser must have is_superuser=True."
 
-#: users/models.py:58
+#: users/models.py:59
 msgid "username"
 msgstr "username"
 
-#: users/models.py:61
+#: users/models.py:62
 msgid "We do not use this field"
 msgstr "We do not use this field"
 
-#: users/models.py:68
+#: users/models.py:69
 msgid "email address"
 msgstr "email address"
 
-#: users/models.py:69
+#: users/models.py:70
 msgid "is ngohub user"
 msgstr "is ngohub user"
 
-#: users/models.py:91
+#: users/models.py:92
 msgid "validation token"
 msgstr "validation token"
 
-#: users/models.py:93
+#: users/models.py:94
 msgid "validation token timestamp"
 msgstr "validation token timestamp"
 
-#: users/models.py:95
+#: users/models.py:96
 msgid "old password"
 msgstr "old password"
 
-#: users/models.py:181
+#: users/models.py:182
 #, fuzzy
 #| msgid "Send signed form"
 msgid "Invalid filter parameters"
 msgstr "Send signed form"
 
-#: users/models.py:210
+#: users/models.py:211
 msgid "Group"
 msgstr "Group"
 
@@ -4722,7 +4754,7 @@ msgstr "The ID number must contain only digits"
 msgid "The ID number must be between 2 and 10 digits long"
 msgstr "The ID number must be between 2 and 10 digits long"
 
-#: utils/text/registration_number.py:105
+#: utils/text/registration_number.py:103
 msgid "The ID number is not valid"
 msgstr "The ID number is not valid"
 
