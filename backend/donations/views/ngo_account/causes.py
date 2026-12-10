@@ -99,7 +99,13 @@ class NgoCauseCommonView(NgoBaseTemplateView):
         if existing_cause and existing_cause.bank_account:
             existing_bank_account = existing_cause.bank_account
 
-        form = CauseForm(post, for_main_cause=self.is_main_cause, files=request.FILES, instance=existing_cause)
+        form = CauseForm(
+            post,
+            for_main_cause=self.is_main_cause,
+            ngo_has_tax_account=ngo.has_online_tax_account,
+            files=request.FILES,
+            instance=existing_cause,
+        )
         context["django_form"] = form
 
         if not form.is_valid():
@@ -223,7 +229,11 @@ class NgoCauseEditView(NgoCauseCommonView):
         page_title = _("Edit cause")
 
         context["cause"] = self.get_cause(ngo=context["ngo"], cause_id=kwargs["cause_id"])
-        context["django_form"] = CauseForm(instance=context["cause"], for_main_cause=self.is_main_cause)
+        context["django_form"] = CauseForm(
+            instance=context["cause"],
+            for_main_cause=self.is_main_cause,
+            ngo_has_tax_account=context["ngo_has_tax_account"],
+        )
 
         context["page_title"] = f'{page_title}: "{context["cause"].name}"'
         context["breadcrumbs"] = [

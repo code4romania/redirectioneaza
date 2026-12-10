@@ -4531,3 +4531,41 @@ msgstr ""
 #: utils/validators.py:16
 msgid "Subdomain must have between 3 and 100 characters."
 msgstr "Subdomeniul trebuie să aibă între 3 și 100 de caractere."
+
+#: donations/forms/ngo_account.py:118
+#: templates/v2/ngo-account/banners/form-emails-banner.html:19
+#: templates/v2/ngo-account/cause/form.html:150
+msgid "I accept to receive the forms signed online"
+msgstr "Accept să primesc formularele semnate online"
+
+#: templates/v2/ngo-account/cause/form.html:152
+msgid ""
+"Choosing \"Yes\" allows taxpayers to sign the form online. The form signed "
+"online can be downloaded directly by the organization in the \"Redirections\" "
+"section of the platform. Otherwise, the taxpayer has to print the form, sign "
+"it by hand and send it to the organization. By choosing \"Yes\", I confirm "
+"that I have ensured that my organization has an SPV account, necessary for "
+"submitting the forms completed with online signature."
+msgstr ""
+"Alegerea răspunsului „Da” permite contribuabililor să semneze online "
+"formularul. Formularul semnat online va putea fi descărcat direct de "
+"organizație în secțiunea de „Redirecționări” a platformei. Altfel, "
+"contribuabilul trebuie să printeze, semneze olograf și trimită manual "
+"formularul către organizație. Alegând „Da”, confirm că m-am asigurat că "
+"organizația mea are un cont SPV, necesar pentru a depune formularele "
+"completate cu semnătură online."
+
+#: templates/v2/ngo-account/banners/form-emails-banner.html:20
+#, python-format
+msgid ""
+"<p> Currently, users can fill in the form, but they will need to download "
+"and print it, then fill it in manually, and send it either to the "
+"organization's address or to an ANAF office. If you have an SPV account, you "
+"can choose to enable online signing by answering \"Yes\" to the "
+"<strong>\"%(button_input_title)s\"</strong> question. </p>"
+msgstr ""
+"<p>În prezent, utilizatorii pot completa formularul, dar vor trebui să-l "
+"descarce și să-l tipărească, apoi să-l completeze manual și să-l trimită fie "
+"la adresa organizației, fie la un oficiu ANAF. Dacă ai un cont SPV, poți "
+"alege să activezi semnarea online răspunzând „Da” la întrebarea "
+"<strong>\"%(button_input_title)s\"</strong>.</p>"

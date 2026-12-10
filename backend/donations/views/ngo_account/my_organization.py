@@ -167,7 +167,11 @@ class NgoMainCauseView(NgoCauseCommonView):
 
         context["is_main_cause"] = self.is_main_cause
 
-        context["django_form"] = CauseForm(instance=context["cause"], for_main_cause=self.is_main_cause)
+        context["django_form"] = CauseForm(
+            instance=context["cause"],
+            for_main_cause=self.is_main_cause,
+            ngo_has_tax_account=context["ngo_has_tax_account"],
+        )
 
         if missing_fields := self.get_missing_fields(
             source="cause",
