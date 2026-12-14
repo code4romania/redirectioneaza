@@ -29,6 +29,8 @@ REDIRECTIONS_LIMIT_MONTH_NAME = MONTHS[REDIRECTIONS_DEADLINE_MONTH - 1]["month"]
 
 START_YEAR = 2016
 
+ANAF_FORM_YEAR = env.int("ANAF_FORM_YEAR")
+
 CHART_COLORS = [
     # Colors from the Figma specifications
     # #3857B9
