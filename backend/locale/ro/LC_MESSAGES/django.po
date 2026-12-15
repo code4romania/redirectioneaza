@@ -4542,6 +4542,31 @@ msgstr ""
 msgid "Subdomain must have between 3 and 100 characters."
 msgstr "Subdomeniul trebuie să aibă între 3 și 100 de caractere."
 
+#: templates/v2/components/deadline-card.html:12
+msgid "Deadline"
+msgstr "Termen-limită"
+
+#: templates/v2/components/deadline-card.html:13
+msgid "for redirecting"
+msgstr "pentru redirecționare"
+
+#: templates/v2/public/all-ngos.html:13
+#: templates/v2/public/components/home/hero.html:43
+msgid ""
+"Without costing you anything extra, by redirecting, you give a little extra "
+"power to an NGO to do good in your name."
+msgstr ""
+"Fără să te coste nimic în plus, redirecționând, oferi un strop de putere în "
+"plus unui ONG care să facă bine și în numele tău."
+
+#: templates/v2/public/all-causes.html:13
+msgid ""
+"Without costing you anything extra, by redirecting, you give a little extra "
+"power to a cause to do good in your name."
+msgstr ""
+"Fără să te coste nimic în plus, redirecționând, oferi un strop de putere în "
+"plus unui ONG care să facă bine și în numele tău."
+
 #~ msgid ""
 #~ "Choose the IBAN you will use for collecting and submitting to ANAF. "
 #~ "Changing the IBAN will not update the forms already completed by "
