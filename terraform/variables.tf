@@ -10,7 +10,7 @@ variable "env" {
 }
 
 variable "region" {
-  description = "Region"
+  description = "Region for S3, SES and the app IAM resources"
   type        = string
   default     = "eu-central-1"
 }
@@ -21,104 +21,22 @@ variable "domain_name" {
 }
 
 variable "route_53_zone_id" {
-  type = string
-}
-
-variable "bastion_public_key" {
-  description = "Public SSH key used to connect to the bastion"
+  description = "ID of the existing Route 53 hosted zone for `domain_name`."
   type        = string
 }
 
-variable "seed_admin_email" {
-  description = "Initial administrator email"
+variable "origin_domain" {
+  description = "DNS name of the shared Hetzner load balancer in front of the code4ro-k8s ingress. CloudFront connects to it over HTTPS only."
   type        = string
+
+  validation {
+    condition     = can(regex("^([a-z0-9]([a-z0-9-]*[a-z0-9])?\\.)+[a-z]{2,}$", var.origin_domain))
+    error_message = "origin_domain must be a lowercase DNS hostname (CloudFront custom origins cannot be IP addresses)."
+  }
 }
 
-variable "seed_admin_password" {
-  description = "Initial administrator password"
-  type        = string
-}
-
-variable "sentry_dsn" {
-  description = "Sentry DSN"
-  type        = string
-  default     = null
-}
-
-variable "use_load_balancer" {
-  type    = bool
-  default = true
-}
-
-variable "create_iam_service_linked_role" {
-  description = "Whether to create `AWSServiceRoleForECS` service-linked role. Set it to `false` if you already have an ECS cluster created in the AWS account and AWSServiceRoleForECS already exists."
-  type        = bool
-  default     = true
-}
-
-variable "enable_execute_command" {
-  description = "Enable aws ecs execute_command"
+variable "cutover" {
+  description = "When true, attach the aliases + ACM certificate to the CloudFront distribution and take over the DNS records still owned by terraform-old (A/AAAA, ACM validation, _dmarc, mail.). See RUNBOOK.md."
   type        = bool
   default     = false
 }
-
-variable "google_analytics_id" {
-  type    = string
-  default = null
-}
-
-variable "recaptcha_required_score" {
-  type    = number
-  default = 0.5
-}
-
-variable "recaptcha_public_key" {
-  type    = string
-  default = null
-}
-
-variable "recaptcha_private_key" {
-  type      = string
-  sensitive = true
-  default   = null
-}
-
-# Cognito authentication
-variable "aws_cognito_region" {
-  type    = string
-  default = null
-}
-
-variable "aws_cognito_domain" {
-  type    = string
-  default = null
-}
-
-variable "aws_cognito_user_pool_id" {
-  type    = string
-  default = null
-}
-
-variable "aws_cognito_client_id" {
-  type    = string
-  default = null
-}
-
-variable "aws_cognito_client_secret" {
-  type      = string
-  sensitive = true
-  default   = null
-}
-
-# NGO Hub API
-variable "ngohub_api_account" {
-  type    = string
-  default = null
-}
-
-variable "ngohub_api_key" {
-  type      = string
-  sensitive = true
-  default   = null
-}
-

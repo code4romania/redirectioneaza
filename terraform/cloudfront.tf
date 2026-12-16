@@ -3,17 +3,30 @@ resource "aws_cloudfront_distribution" "main" {
   enabled         = true
   is_ipv6_enabled = true
   http_version    = "http2and3"
-  aliases         = local.domains
+  comment         = "${local.namespace} (code4ro-k8s)"
 
+  # The aliases still belong to terraform-old's distribution until cutover:
+  # CloudFront rejects an alias that is attached to another distribution.
+  aliases = var.cutover ? local.domains : []
+
+  # Shared Hetzner LB in front of the code4ro-k8s ingress.
   origin {
-    domain_name = aws_lb.main.dns_name
-    origin_id   = aws_lb.main.dns_name
+    domain_name = var.origin_domain
+    origin_id   = local.main_origin_id
 
     custom_origin_config {
       http_port              = 80
       https_port             = 443
-      origin_protocol_policy = "http-only"
+      origin_protocol_policy = "https-only"
       origin_ssl_protocols   = ["TLSv1.2"]
+    }
+
+    # Basic-auth credential CloudFront presents to the ingress, which enforces
+    # it from a Secret (ingress-nginx auth-type: basic). Overwrites any viewer
+    # Authorization header; the app doesn't use that header.
+    custom_header {
+      name  = "Authorization"
+      value = "Basic ${base64encode("cloudfront:${random_password.origin_verify.result}")}"
     }
   }
 
@@ -106,9 +119,9 @@ resource "aws_cloudfront_distribution" "main" {
       path_pattern               = ordered_cache_behavior.value
       allowed_methods            = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
       cached_methods             = ["GET", "HEAD", "OPTIONS"]
-      target_origin_id           = aws_lb.main.dns_name
+      target_origin_id           = local.main_origin_id
       cache_policy_id            = "4135ea2d-6df8-44a3-9df3-4b5a84be39ad" #Managed-CachingDisabled
-      origin_request_policy_id   = "33f36d7e-f396-46d9-90e0-52428a34d9dc" #Managed-AllViewerAndCloudFrontHeaders-2022-06
+      origin_request_policy_id   = "33f36d7e-f396-46d9-90e0-52428a34d9dc" #Managed-AllViewerAndCloudFrontHeaders-2022-06 (forwards Host + CloudFront-Forwarded-Proto)
       response_headers_policy_id = "67f7725c-6f97-4210-82d7-5512b31e9d03" #Managed-SecurityHeadersPolicy
       viewer_protocol_policy     = "redirect-to-https"
       compress                   = true
@@ -124,9 +137,9 @@ resource "aws_cloudfront_distribution" "main" {
   default_cache_behavior {
     allowed_methods            = ["GET", "HEAD", "OPTIONS", "PUT", "POST", "PATCH", "DELETE"]
     cached_methods             = ["GET", "HEAD", "OPTIONS"]
-    target_origin_id           = aws_lb.main.dns_name
+    target_origin_id           = local.main_origin_id
     cache_policy_id            = aws_cloudfront_cache_policy.default.id
-    origin_request_policy_id   = "33f36d7e-f396-46d9-90e0-52428a34d9dc" #Managed-AllViewerAndCloudFrontHeaders-2022-06
+    origin_request_policy_id   = "33f36d7e-f396-46d9-90e0-52428a34d9dc" #Managed-AllViewerAndCloudFrontHeaders-2022-06 (forwards Host + CloudFront-Forwarded-Proto)
     response_headers_policy_id = "67f7725c-6f97-4210-82d7-5512b31e9d03" #Managed-SecurityHeadersPolicy
     viewer_protocol_policy     = "redirect-to-https"
     compress                   = true
@@ -143,15 +156,20 @@ resource "aws_cloudfront_distribution" "main" {
     }
   }
 
+  # Before cutover: default *.cloudfront.net certificate (no aliases).
+  # At cutover: the validated ACM certificate for the apex + wildcard.
   viewer_certificate {
-    acm_certificate_arn      = aws_acm_certificate.main.arn
-    ssl_support_method       = "sni-only"
-    minimum_protocol_version = "TLSv1.2_2021"
+    cloudfront_default_certificate = !var.cutover
+    acm_certificate_arn            = var.cutover ? one(aws_acm_certificate_validation.main[*].certificate_arn) : null
+    ssl_support_method             = var.cutover ? "sni-only" : null
+    minimum_protocol_version       = var.cutover ? "TLSv1.2_2021" : "TLSv1"
   }
 }
 
+# Cache policy / function names are global per AWS account: the "-k8s" infix
+# avoids colliding with the ones terraform-old still owns.
 resource "aws_cloudfront_cache_policy" "default" {
-  name        = "${local.namespace}-cache-policy"
+  name        = "${local.namespace}-k8s-cache-policy"
   min_ttl     = 1
   default_ttl = 60
   max_ttl     = 300
@@ -180,28 +198,6 @@ resource "aws_cloudfront_cache_policy" "default" {
   }
 }
 
-resource "aws_cloudfront_origin_request_policy" "default" {
-  name = "${local.namespace}-origin-request-policy"
-
-  cookies_config {
-    cookie_behavior = "all"
-  }
-
-  headers_config {
-    header_behavior = "allViewerAndWhitelistCloudFront"
-
-    headers {
-      items = [
-        "CloudFront-Forwarded-Proto",
-      ]
-    }
-  }
-
-  query_strings_config {
-    query_string_behavior = "all"
-  }
-}
-
 resource "aws_cloudfront_origin_access_control" "oac" {
   name                              = module.s3_public.id
   description                       = ""
@@ -211,7 +207,7 @@ resource "aws_cloudfront_origin_access_control" "oac" {
 }
 
 resource "aws_cloudfront_function" "www_redirect" {
-  name    = "${local.namespace}-www-redirect"
+  name    = "${local.namespace}-k8s-www-redirect"
   runtime = "cloudfront-js-1.0"
   comment = "Redirects www.${var.domain_name} to ${var.domain_name}"
   publish = true
