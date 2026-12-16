@@ -9,10 +9,11 @@ terraform {
   }
 
   cloud {
+    hostname     = "terrakube-api.serval-mark.ts.net"
     organization = "code4romania"
 
     workspaces {
-      name    = "redirectioneaza-production"
+      name    = "redirectioneaza-production-old"
       project = "redirectioneaza"
     }
   }
