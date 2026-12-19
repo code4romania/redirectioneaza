@@ -1,7 +1,11 @@
 ARG NODE_VERSION=26.12.1
 ARG S6_OVERLAY_VERSION=3.2.3.2
+ARG UV_SELF_UPDATE=False
+
 
 FROM node:${NODE_VERSION}-trixie-slim
+
+ARG UV_SELF_UPDATE
 
 ENV PYTHONUNBUFFERED=1
 
@@ -46,11 +50,11 @@ COPY docker/nginx/nginx.conf /etc/nginx/sites-available/default
 COPY docker/s6-rc.d /etc/s6-overlay/s6-rc.d
 
 # Download the latest UV installer
-ADD ./docker/third-party/uv/installer.sh /uv-installer.sh
+ADD ./docker/third-party/uv/uv-installer.sh /uv-installer.sh
 
-# Run the installer then remove it
+# Run the UV installer then remove it
 RUN sh /uv-installer.sh && rm /uv-installer.sh
-RUN uv self update
+RUN if [ "${UV_SELF_UPDATE}" = "True" ]; then uv self update; fi
 
 # Python virtualenv paths
 ENV VIRTUAL_ENV=/opt/venv

@@ -1,6 +1,7 @@
 ARG NODE_VERSION=26.12.1
 ARG PYTHON_VERSION=3.15.1
 ARG S6_OVERLAY_VERSION=3.2.3.2
+ARG UV_SELF_UPDATE=False
 
 
 FROM node:${NODE_VERSION}-alpine AS frontend
@@ -17,6 +18,8 @@ RUN npm ci --no-audit --ignore-scripts && \
 
 FROM python:${PYTHON_VERSION}-trixie AS backend
 
+ARG UV_SELF_UPDATE
+
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && \
@@ -31,11 +34,11 @@ RUN apt-get update && \
 ENV PATH="/root/.local/bin:${PATH}"
 
 # Download the latest UV installer
-ADD ./docker/third-party/uv/installer.sh /uv-installer.sh
+ADD ./docker/third-party/uv/uv-installer.sh /uv-installer.sh
 
-# Run the installer then remove it
+# Run the UV installer then remove it
 RUN sh /uv-installer.sh && rm /uv-installer.sh
-RUN uv self update
+RUN if [ "${UV_SELF_UPDATE}" = "True" ]; then uv self update; fi
 
 # Python virtualenv paths
 ENV VIRTUAL_ENV=/opt/venv
