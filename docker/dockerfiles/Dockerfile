@@ -53,6 +53,7 @@ RUN uv sync --no-dev --active --locked --compile-bytecode
 
 FROM python:${PYTHON_VERSION}-slim-trixie
 
+# Leave empty to reenable output buffering
 ENV PYTHONUNBUFFERED=1
 
 ENV DEBUG=False
