@@ -105,6 +105,16 @@ data "aws_iam_policy_document" "app" {
       aws_sesv2_configuration_set.main.arn,
     ]
   }
+  statement {
+    sid = "SESAccountRead"
+    actions = [
+      "ses:GetAccount",
+      "ses:ListIdentities",
+      "ses:GetSendStatistics",
+    ]
+
+    resources = ["*"]
+  }
 }
 
 resource "aws_iam_user_policy" "app" {

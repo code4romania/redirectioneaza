@@ -159,9 +159,10 @@ The user's inline policy allows:
 
 - `s3:ListBucket` on the 3 buckets;
 - Get, Put and Delete on objects, plus Get/PutObjectAcl, on the 3 buckets;
-- `ses:SendEmail` and `ses:SendRawEmail` on the eu-central-1 identity and configuration set only.
+- `ses:SendEmail` and `ses:SendRawEmail` on the eu-central-1 identity and configuration set only;
+- `ses:GetAccount`, `ses:ListIdentities` and `ses:GetSendStatistics` on `*`. django-ses calls `GetAccount` before sending, and these actions don't support resource-level permissions.
 
-The old ECS role's `*` statements (`s3:HeadBucket`, `ses:GetAccount`, `ses:ListIdentities`, `ses:GetSendStatistics`) were dropped. If something in the app needs them (for example django-ses send stats), add them back narrowly.
+The old role's `s3:HeadBucket` was dropped: it isn't a real IAM action, and `s3:ListBucket` covers HeadBucket.
 
 ### How the app picks up AWS credentials and region (`backend/redirectioneaza/settings/`)
 
@@ -271,24 +272,38 @@ After loading, check the length of the stored `ENCRYPT_KEY`: it must be 32 chara
 
 ## 6. Copy S3 data from eu-west-1
 
-Find the old buckets. Their names are `$NS-{public,static,private}-<4-letter suffix>`; check the region with `get-bucket-location`:
+`scripts/copy-old-s3.sh` copies every object from the old buckets into the new ones: `public` → `public`, `static` → `static`, `private` → `private`. It **only copies**: there's no `--delete`, so nothing in either bucket is removed, and the old objects stay until decommissioning (step 10).
+
+Run it from `terraform/` with your **admin** AWS credentials. The app user can't read the old buckets.
 
 ```bash
-aws s3api list-buckets --query "Buckets[?starts_with(Name, '$NS-')].Name" --output text
-aws s3api get-bucket-location --bucket <name>        # old ones: eu-west-1
+scripts/copy-old-s3.sh --dry-run   # pairs, source sizes, and what would be copied
+scripts/copy-old-s3.sh             # copy + verify; asks you to type "yes"
 ```
 
-Bulk copy now, and repeat as a delta during the cutover freeze (step 9.2):
+What it does:
 
-```bash
-aws s3 sync s3://<old-public>  s3://$(terraform output -raw s3_public_bucket)  --source-region eu-west-1 --region eu-central-1
-aws s3 sync s3://<old-private> s3://$(terraform output -raw s3_private_bucket) --source-region eu-west-1 --region eu-central-1
-```
+1. **Finds the pairs.**
+   - The new buckets come from `terraform output -raw s3_<kind>_bucket`, so the root must be initialised and logged in to Terrakube.
+   - The old bucket is the single `$NS-<kind>-*` bucket in eu-west-1. A legacy `EU` location counts as eu-west-1.
+   - It stops if a lookup finds zero or several buckets, if old and new are the same, or if either bucket is in the wrong region.
+   - Override any pair with `OLD_PUBLIC`, `NEW_PUBLIC`, `OLD_STATIC`, `NEW_STATIC`, `OLD_PRIVATE` or `NEW_PRIVATE`. `ENV`, `OLD_REGION` and `NEW_REGION` are also read; see `--help`.
+2. **Copies.** It runs a server-side `aws s3 sync` for each pair. The default `--copy-props` keeps `Content-Type`, `Cache-Control`, user metadata and tags.
+3. **Verifies.** Every object listed in the old bucket before the copy must exist in the new bucket with the same size.
+   - Extra objects in the new bucket are fine, e.g. files `collectstatic` already uploaded.
+   - It prints up to 20 missing or mismatched keys and exits 1 if there are any.
 
-- Don't pass `--delete`.
-- The `static` bucket isn't copied: `collectstatic` refills it on pod start (`RUN_COLLECT_STATIC=True`).
-- Spot-check object counts:
+Run it now for the bulk copy, and again during the cutover freeze for the delta (step 9.2). Each run copies only new or changed objects.
+
+- **Cost:** cross-region transfer, about $0.02/GB.
+- **`static` is copied too,** so static files work before `collectstatic` succeeds in the new pods.
+  - Caveat: copied objects get the copy time as their timestamp. `collectstatic` skips a file when the S3 copy looks newer than the file in the image.
+  - That's harmless while the old and new stacks run the same image (3.5.26).
+  - If you ever deploy an image built *before* the copy, run `python3 manage.py collectstatic --noinput --clear` once in the pod, or empty `static/` in the new bucket first. Otherwise stale files stay.
+- To look at the old buckets by hand:
   ```bash
+  aws s3api list-buckets --query "Buckets[?starts_with(Name, '$NS-')].Name" --output text
+  aws s3api get-bucket-location --bucket <name>        # old ones: eu-west-1
   aws s3 ls s3://<bucket> --recursive --summarize | tail -2
   ```
 
@@ -440,7 +455,7 @@ For a browser check, add an `/etc/hosts` entry for `$DOMAIN` → `$LB_IP`. The b
 
 1. Announce maintenance and stop writes on the old app (e.g. scale the ECS service to 0).
 2. Do the external DB final sync / switch.
-3. Run the final `aws s3 sync` delta for `public` and `private` (step 6).
+3. Run the final S3 delta for all three buckets: `scripts/copy-old-s3.sh --yes` (step 6). It must end with `ok` for each bucket.
 
 ### 9.3 Old root: release the aliases and forget the records
 
@@ -514,7 +529,7 @@ Also check by hand:
      - the old ACM cert, but only once nothing uses it. The validation CNAME stays, owned by the new root.
      - ECS, ALB, the bastion, VPC/NAT and Secrets Manager. Remove the secrets only after confirming they're copied.
      - RDS: check `deletion_protection` and take a final snapshot first, after the external DB is confirmed.
-     - the old S3 buckets: empty them first, after verifying the sync; consider keeping a backup of `private`.
+     - the old S3 buckets: run `scripts/copy-old-s3.sh --yes` once more and empty them only if it ends with `ok` for all three; consider keeping a backup of `private`.
      - the eu-west-1 SES identity and configuration set.
 2. **Optional:** once `MailFromDomainStatus` is `SUCCESS`, switch `behavior_on_mx_failure` back to `REJECT_MESSAGE` in `ses.tf` if you want the old strictness.
 3. **Provider pins.** Revisit AWS provider **6.x** (and Terraform/random bumps) once **HCSEC-2026-64** is closed:
