@@ -1,0 +1,51 @@
+{% load i18n %}
+
+<fieldset
+  {% if style == "isolated" %}
+    class="form-group bg-gray-50 p-4 rounded-md"
+  {% else %}
+    class="form-group"
+  {% endif %}
+>
+  <legend class="float-left w-full mb-1 font-medium text-gray-700 text-sm/6">
+    {{ input_title }}
+    {% if is_required %}<span class='text-red-600'>*</span>{% endif %}
+  </legend>
+
+  {% with selected_value=field.value|stringformat:"s" %}
+    <div class="clear-left flex gap-6 pt-2">
+      {% trans "Yes" as yes_label %}
+      {% trans "No" as no_label %}
+      <label for="{{ input_id }}_yes" class="flex items-center gap-2 cursor-pointer text-sm/6 text-gray-700">
+        <input
+          id="{{ input_id }}_yes"
+          name="{{ input_name }}"
+          type="radio"
+          value="True"
+          {% if selected_value == "True" %}checked{% endif %}
+          {% if is_required %}required{% endif %}
+          {% if x_model %}x-model="{{ x_model }}"{% endif %}
+          class="size-4 border-gray-300 text-amber-500 focus:ring-amber-300">
+        {{ yes_label }}
+      </label>
+      <label for="{{ input_id }}_no" class="flex items-center gap-2 cursor-pointer text-sm/6 text-gray-700">
+        <input
+          id="{{ input_id }}_no"
+          name="{{ input_name }}"
+          type="radio"
+          value="False"
+          {% if selected_value == "False" %}checked{% endif %}
+          {% if is_required %}required{% endif %}
+          {% if x_model %}x-model="{{ x_model }}"{% endif %}
+          class="size-4 border-gray-300 text-amber-500 focus:ring-amber-300">
+        {{ no_label }}
+      </label>
+    </div>
+  {% endwith %}
+
+  {% if field and field.errors %}
+    <div class="mt-2 text-sm text-red-600" id="error-{{ input_id }}" role="alert">{{ field.errors }}</div>
+  {% endif %}
+
+  {% include "components/input/help-text.html" %}
+</fieldset>
