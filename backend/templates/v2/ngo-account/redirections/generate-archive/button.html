@@ -1,6 +1,7 @@
 {% load i18n %}
 
-<form action="{% url 'api-generate-cause-archive' %}" method="post">
+<form action="{% url 'api-generate-cause-archive' %}" method="post" x-data="{ filterDates: false }"
+      class="grid min-w-0 justify-items-start gap-2">
 
   {% csrf_token %}
 
@@ -34,6 +35,26 @@
     You can’t generate the archive because your organization doesn’t allow online collection of signatures.
   {% endblocktrans %}
 
+
+  <label class="flex items-center gap-2 text-sm text-gray-700">
+    <input type="checkbox" x-model="filterDates" class="rounded border-gray-300 text-amber-600 focus:ring-amber-600">
+    {% trans "Filter archive by date" %}
+  </label>
+  <fieldset x-cloak x-show="filterDates" :disabled="!filterDates" class="min-w-0 text-sm text-gray-700">
+    <legend class="mb-2">{% trans "Both dates are inclusive. Leave them blank for the full year." %}</legend>
+    <div class="flex flex-wrap gap-2">
+      <label class="grid min-w-0 gap-1">
+        {% trans "Forms received from" %}
+        <input type="date" name="forms_from" min="{{ archive_year }}-01-01" max="{{ archive_year }}-12-31"
+               class="min-w-0 rounded-md border-gray-300 px-2 py-1 text-sm focus:border-amber-600 focus:ring-amber-600">
+      </label>
+      <label class="grid min-w-0 gap-1">
+        {% trans "Forms received through" %}
+        <input type="date" name="forms_to" min="{{ archive_year }}-01-01" max="{{ archive_year }}-12-31"
+               class="min-w-0 rounded-md border-gray-300 px-2 py-1 text-sm focus:border-amber-600 focus:ring-amber-600">
+      </label>
+    </div>
+  </fieldset>
 
   {% if causes|length > 1 %}
 

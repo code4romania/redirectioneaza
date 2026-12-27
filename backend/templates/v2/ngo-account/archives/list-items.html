@@ -35,6 +35,12 @@
       </td>
       <td class="px-1 py-4 whitespace-nowrap">
         {{ archive.cause__name }}
+        {% if archive.forms_from %}
+          <p class="text-xs">{% trans "Forms received from" %} {{ archive.forms_from|date:"SHORT_DATE_FORMAT" }}</p>
+        {% endif %}
+        {% if archive.forms_to %}
+          <p class="text-xs">{% trans "Forms received through" %} {{ archive.forms_to|date:"SHORT_DATE_FORMAT" }}</p>
+        {% endif %}
       </td>
       <td class="px-1 py-4 whitespace-nowrap">
         {% if archive.number_of_donations == -1 %}

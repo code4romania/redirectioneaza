@@ -1,4 +1,6 @@
 import logging
+from datetime import date
+from typing import Any
 
 from django.conf import settings
 from django.contrib import messages
@@ -9,13 +11,14 @@ from django.core.exceptions import SuspiciousOperation
 from django.core.files import File
 from django.core.management import call_command
 from django.db import DatabaseError
-from django.http import Http404, JsonResponse
+from django.http import Http404, HttpRequest, HttpResponseRedirect, JsonResponse
 from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 
+from ..forms.ngo_account import ArchiveDatesForm
 from ..models.common import JobStatusChoices
 from ..models.jobs import Job
 from ..models.ngos import NGO_CAUSES_QUERY_CACHE_KEY, Cause, CauseVisibilityChoices, Ngo
@@ -110,7 +113,17 @@ class GetCausePrefilledForm(TemplateView):
 
 
 class GenerateCauseArchive(BaseTemplateView):
-    def generate_archive_for_cause_slug(self, cause_slug: str | None, request) -> Job | None:
+    """Queue an ANAF archive for one of the organization's causes."""
+
+    def generate_archive_for_cause_slug(
+        self,
+        cause_slug: str | None,
+        request: HttpRequest,
+        *,
+        forms_from: date | None = None,
+        forms_to: date | None = None,
+    ) -> Job | None:
+        """Keep the selected dates on the job so retries use the same bounds."""
         if not cause_slug:
             return None
 
@@ -129,7 +142,7 @@ class GenerateCauseArchive(BaseTemplateView):
         if has_archive_generation_deadline_passed():
             return None
 
-        new_job: Job = Job(ngo=ngo, cause=cause, owner=request.user)
+        new_job: Job = Job(ngo=ngo, cause=cause, owner=request.user, forms_from=forms_from, forms_to=forms_to)
         new_job.save()
 
         try:
@@ -148,16 +161,21 @@ class GenerateCauseArchive(BaseTemplateView):
         return new_job
 
     @method_decorator(login_required(login_url=reverse_lazy("login")))
-    def post(self, request, *args, **kwargs):
-        success_redirect_url = reverse("my-organization:archives")
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponseRedirect:
+        """Validate the dates before starting the archive job."""
+        success_redirect_url: str = reverse("my-organization:archives")
+        failure_response: HttpResponseRedirect = redirect("my-organization:redirections")
+        cause_slug: str | None = request.POST.get("cause_slug")
 
-        failure_redirect_url = reverse("my-organization:redirections")
-        failure_response = redirect(failure_redirect_url)
+        dates: ArchiveDatesForm = ArchiveDatesForm(request.POST)
+        if not dates.is_valid():
+            for errors in dates.errors.values():
+                messages.error(request, errors[0])
+            return failure_response
 
-        post_data = request.POST
-        cause_slug: str = post_data.get("cause_slug")
-
-        status = self.generate_archive_for_cause_slug(cause_slug, request)
+        status: Job | None = self.generate_archive_for_cause_slug(
+            cause_slug, request, forms_from=dates.cleaned_data["forms_from"], forms_to=dates.cleaned_data["forms_to"]
+        )
         if not status:
             messages.error(request, _("No archives were generated"))
             return failure_response

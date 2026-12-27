@@ -47,7 +47,12 @@ def download_donations_job(job_id: int = 0):
         return
 
     timestamp: datetime = timezone.now()
-    donations: QuerySet[Donor] = Donor.current_year_signed.filter(cause=cause).order_by("-date_created").all()
+    donations: QuerySet[Donor] = Donor.current_year_signed.filter(cause=cause).order_by("-date_created")
+    # Cast to the local calendar date before comparing so both boundary days are included.
+    if job.forms_from:
+        donations = donations.filter(date_created__date__gte=job.forms_from)
+    if job.forms_to:
+        donations = donations.filter(date_created__date__lte=job.forms_to)
 
     number_of_donations = donations.count()
     job.number_of_donations = number_of_donations
@@ -249,7 +254,7 @@ def _package_donations(tmp_dir_name: str, donations: QuerySet[Donor], cause: Cau
                 fp.seek(0)
                 handler.write(fp.read())
 
-        _generate_xml_files(cause, zip_archive, zip_64_flag, zip_timestamp, cnp_idx)
+        _generate_xml_files(cause, donations, zip_archive, zip_64_flag, zip_timestamp, cnp_idx)
 
     logger.info("Creating ZIP file for %d donations", zipped_files)
 
@@ -294,15 +299,14 @@ def _download_file(source_url: str) -> bytes:
 
 def _generate_xml_files(
     cause: Cause,
+    ngo_donations: QuerySet[Donor],
     zip_archive: ZipFile,
     zip_64_flag: bool,
     zip_timestamp: datetime,
     cnp_idx: dict[str, dict[str, Any]],
-):
+) -> None:
     if not cnp_idx or not cause or not zip_archive:
         return
-
-    ngo_donations: QuerySet[Donor] = Donor.current_year_signed.filter(cause=cause).order_by("-date_created")
 
     # if there are less than 2 * settings.DONATIONS_XML_LIMIT_PER_FILE donations
     # create a single XML file

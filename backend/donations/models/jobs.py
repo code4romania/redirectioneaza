@@ -31,6 +31,8 @@ class Job(AsyncJob):
         related_name="jobs",
     )
 
+    forms_from = models.DateField(verbose_name=_("Forms received from"), null=True, blank=True)
+    forms_to = models.DateField(verbose_name=_("Forms received through"), null=True, blank=True)
     number_of_donations = models.IntegerField(verbose_name=_("donations count"), default=-1)
     zip = models.FileField(verbose_name=_("ZIP"), upload_to="donation-zips/%Y/%m/%d/", blank=True, null=True)
 
