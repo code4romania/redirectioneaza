@@ -10,6 +10,7 @@ from django.db.models.functions import JSONObject
 from django.http import Http404, HttpRequest, HttpResponseNotAllowed, QueryDict
 from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 
@@ -70,6 +71,7 @@ class NgoRedirectionsView(NgoBaseListView, DonorSearchMixin):
                 "active_tab": self.tab_title,
                 "causes": causes,
                 "period_between_retries": get_time_between_retries(),
+                "archive_year": timezone.now().year,
                 "search_query": search_query,
                 "url_search_query": query_dict.urlencode(),
                 "filters": self.get_filters_dict(ngo=ngo),
@@ -214,6 +216,8 @@ class NgoArchivesView(NgoBaseListView):
                 .values(
                     "pk",
                     "date_created",
+                    "forms_from",
+                    "forms_to",
                     "number_of_donations",
                     "status",
                     "cause__name",

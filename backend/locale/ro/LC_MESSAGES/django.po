@@ -1209,6 +1209,34 @@ msgstr "Verificare"
 msgid "An error occurred while generating the prefilled form."
 msgstr "A apărut o eroare la generarea formularului completat."
 
+#: donations/forms/ngo_account.py:31
+msgid "Choose dates in the current year."
+msgstr "Alege date din anul în curs."
+
+#: donations/forms/ngo_account.py:33
+msgid "The start date cannot be after the end date."
+msgstr "Data de început nu poate fi ulterioară datei de sfârșit."
+
+#: templates/v2/ngo-account/redirections/generate-archive/button.html:41
+msgid "Filter archive by date"
+msgstr "Filtrează arhiva după dată"
+
+#: templates/v2/ngo-account/redirections/generate-archive/button.html:44
+msgid "Both dates are inclusive. Leave them blank for the full year."
+msgstr "Ambele date sunt incluse. Lasă câmpurile necompletate pentru întregul an."
+
+#: donations/models/jobs.py:34
+#: templates/v2/ngo-account/archives/list-items.html:39
+#: templates/v2/ngo-account/redirections/generate-archive/button.html:47
+msgid "Forms received from"
+msgstr "Formulare primite de la"
+
+#: donations/models/jobs.py:35
+#: templates/v2/ngo-account/archives/list-items.html:42
+#: templates/v2/ngo-account/redirections/generate-archive/button.html:52
+msgid "Forms received through"
+msgstr "Formulare primite până la"
+
 #: donations/views/api.py:162
 #: templates/v2/ngo-account/archives/list-items.html:7
 #: templates/v2/ngo-account/byof/list-items.html:7

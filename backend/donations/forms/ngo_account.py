@@ -1,5 +1,8 @@
+from datetime import date
+
 from django import forms
 from django.conf import settings
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from localflavor.generic.forms import IBANFormField
 from localflavor.ro.forms import ROCIFField
@@ -10,6 +13,29 @@ from donations.common.validation.validate_slug import NgoSlugValidator
 from donations.models.byof import OwnFormsUpload
 from donations.models.ngos import Cause, Ngo, ngo_slug_validator
 from utils.text.phone_number import validate_phone_number
+
+
+class ArchiveDatesForm(forms.Form):
+    """Optional inclusive bounds for the current year's signed forms."""
+
+    forms_from: forms.DateField = forms.DateField(required=False, input_formats=["%Y-%m-%d"])
+    forms_to: forms.DateField = forms.DateField(required=False, input_formats=["%Y-%m-%d"])
+
+    def clean(self) -> dict[str, date | None]:
+        """Reject invalid ranges before placing an archive in the queue."""
+        data: dict[str, date | None] = super().clean()
+        start: date | None = data.get("forms_from")
+        end: date | None = data.get("forms_to")
+        year: int = timezone.now().year
+        if any(bound and bound.year != year for bound in (start, end)):
+            raise forms.ValidationError(_("Choose dates in the current year."))
+        if start and end and start > end:
+            raise forms.ValidationError(_("The start date cannot be after the end date."))
+        if start or end:
+            # Pin an open-ended request to this year even if the worker runs in January.
+            data["forms_from"] = start or date(year, 1, 1)
+            data["forms_to"] = end or date(year, 12, 31)
+        return data
 
 
 class NgoPresentationForm(forms.Form):
