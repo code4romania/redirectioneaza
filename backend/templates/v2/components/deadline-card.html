@@ -1,0 +1,44 @@
+{% load i18n %}
+
+{% comment %}
+  The redirection deadline, shown as a prominent card.
+
+  Parameters:
+    - limit: the deadline date
+    - month_limit: the translated name of the deadline month
+    - layout: "stacked" (label above the date) or "inline" (label beside the date)
+{% endcomment %}
+
+{% trans "Deadline" as deadline_title %}
+{% trans "for redirecting" as deadline_subtitle %}
+
+{% if layout == "inline" %}
+  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-6 sm:px-10 bg-gray-900 rounded-3xl">
+    <div class="flex items-center gap-4">
+      {% include "components/deadline-card-icon.html" %}
+      <div>
+        <p class="text-sm font-bold tracking-widest text-yellow-400 uppercase">{{ deadline_title }}</p>
+        <p class="text-white">{{ deadline_subtitle }}</p>
+      </div>
+    </div>
+
+    <time datetime="{{ limit|date:'Y-m-d' }}" class="flex items-baseline gap-3 font-extrabold leading-none text-yellow-400">
+      <span class="text-6xl tracking-tighter sm:text-7xl">{{ limit.day }}</span>
+      <span class="text-3xl uppercase sm:text-4xl">{{ month_limit }}</span>
+    </time>
+  </div>
+{% else %}
+  <div class="flex flex-col gap-5 px-8 py-8 text-left sm:px-10 bg-gray-900 rounded-3xl">
+    <div class="flex items-center gap-3">
+      {% include "components/deadline-card-icon.html" %}
+      <p class="text-sm font-bold tracking-widest text-yellow-400 uppercase">{{ deadline_title }}</p>
+    </div>
+
+    <time datetime="{{ limit|date:'Y-m-d' }}" class="flex items-baseline gap-3 font-extrabold leading-none text-yellow-400">
+      <span class="text-7xl tracking-tighter sm:text-8xl">{{ limit.day }}</span>
+      <span class="text-3xl uppercase sm:text-4xl">{{ month_limit }}</span>
+    </time>
+
+    <p class="text-white">{{ deadline_subtitle }}</p>
+  </div>
+{% endif %}
