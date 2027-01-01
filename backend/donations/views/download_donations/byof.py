@@ -162,10 +162,11 @@ def decode_readfile(input_file, *, one_line=False) -> str:
     else:
         return read_file
 
-    # If utf-8 fails, try cp1252 - common for Microsoft Windows
+    # If utf-8 fails, try cp1250 - common for Microsoft Windows in Romanian
+    # Don't use cp1252 because it reads the letters ș and ț as other symbols without raising any errors
     try:
         readfile = input_file.readline() if one_line else input_file.read()
-        read_file = readfile.decode("cp1252")
+        read_file = readfile.decode("cp1250")
     except UnicodeDecodeError:
         input_file.seek(0)
     else:
