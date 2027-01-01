@@ -172,9 +172,9 @@ class HasPersonalDataFilter(admin.SimpleListFilter):
 
     def queryset(self, request, queryset):
         if self.value() == "yes":
-            return queryset.exclude(personal_data_removed__isnull=False)
+            return queryset.exclude(personal_data_removed_at__isnull=False)
         if self.value() == "no":
-            return queryset.filter(personal_data_removed__isnull=False)
+            return queryset.filter(personal_data_removed_at__isnull=False)
 
         return queryset
 
